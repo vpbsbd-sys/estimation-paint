@@ -9,27 +9,19 @@
 <title>Material Estimator</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0f1117; --surface:#181c26; --surface2:#1e2333;
-  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
-  --accent:#c8f04a; --accent2:#8effd6; --text:#f0f2f7; --muted:#8891a8;
-  --danger:#ff6b6b; --warn:#ffb347; --r:14px; --r-sm:8px;
-}
+:root{--bg:#0f1117;--surface:#181c26;--surface2:#1e2333;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);--accent:#c8f04a;--accent2:#8effd6;--text:#f0f2f7;--muted:#8891a8;--danger:#ff6b6b;--warn:#ffb347;--info:#60b4ff;--r:14px;--rsm:8px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Syne',sans-serif}
 .app{display:flex;flex-direction:column;height:100dvh;max-width:430px;margin:0 auto}
-/* Header */
-.hdr{padding:48px 18px 14px;background:var(--bg);border-bottom:1px solid var(--border);flex-shrink:0}
+.hdr{padding:46px 18px 13px;background:var(--bg);border-bottom:1px solid var(--border);flex-shrink:0}
 .hdr-row{display:flex;align-items:center;justify-content:space-between}
-.hdr h1{font-size:19px;font-weight:700;letter-spacing:-0.3px}
+.hdr h1{font-size:19px;font-weight:700;letter-spacing:-.3px}
 .hdr h1 span{color:var(--accent)}
 .hdr p{font-size:11px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace}
 .badge{background:var(--accent);color:#0f1117;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;font-family:'DM Mono',monospace}
-/* Tabs */
 .tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--bg)}
-.tab-btn{flex:1;padding:12px 0;font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.4px;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s}
+.tab-btn{flex:1;padding:12px 0;font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.4px;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s}
 .tab-btn.on{color:var(--accent);border-bottom-color:var(--accent)}
-/* Content */
 .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pane{display:none;padding:16px}
 .pane.on{display:block}
@@ -37,8 +29,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .cam-wrap{position:relative;background:var(--surface);border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
 #videoEl{width:100%;height:100%;object-fit:cover;display:none}
 #capturedImg{width:100%;height:100%;object-fit:cover;display:none}
-.cam-idle{text-align:center;padding:1rem}
-.cam-idle svg{width:44px;height:44px;color:var(--muted);margin-bottom:8px}
+.cam-idle{text-align:center;padding:1.2rem}
+.cam-idle svg{width:42px;height:42px;color:var(--muted);margin-bottom:8px}
 .cam-idle p{font-size:12px;color:var(--muted)}
 .scan-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scan 2.5s ease-in-out infinite;display:none}
 .scan-line.on{display:block}
@@ -52,7 +44,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .c-tl{top:10px;left:10px}.c-tr{top:10px;right:10px;transform:scaleX(-1)}
 .c-bl{bottom:10px;left:10px;transform:scaleY(-1)}.c-br{bottom:10px;right:10px;transform:scale(-1)}
 /* Buttons */
-.btn{width:100%;padding:13px;border-radius:var(--r-sm);font-size:14px;font-weight:600;font-family:'Syne',sans-serif;cursor:pointer;border:none;transition:all .15s;letter-spacing:.2px}
+.btn{width:100%;padding:13px;border-radius:var(--rsm);font-size:14px;font-weight:600;font-family:'Syne',sans-serif;cursor:pointer;border:none;transition:all .15s;letter-spacing:.2px}
 .btn-primary{background:var(--accent);color:#0f1117}
 .btn-primary:active{opacity:.85;transform:scale(.98)}
 .btn-primary:disabled{opacity:.3;cursor:not-allowed}
@@ -60,21 +52,23 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .btn-outline:active{background:var(--surface)}
 .btn-sm{padding:9px;font-size:12px}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);font-size:12px;font-family:'DM Mono',monospace}
+.btn-ghost:active{background:var(--surface)}
+.btn-info{background:rgba(96,180,255,.15);color:var(--info);border:1px solid rgba(96,180,255,.3);font-size:12px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-/* Forms */
+/* Form */
 .lbl{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.6px;margin-bottom:5px;text-transform:uppercase}
 .sub-lbl{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:4px}
-input[type=number],select{width:100%;padding:11px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-size:14px;font-family:'Syne',sans-serif;outline:none;transition:border .15s;-webkit-appearance:none}
+input[type=number],select{width:100%;padding:11px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--rsm);color:var(--text);font-size:14px;font-family:'Syne',sans-serif;outline:none;transition:border .15s;-webkit-appearance:none}
 input[type=number]:focus,select:focus{border-color:var(--accent)}
 input.invalid{border-color:var(--danger)!important}
 select option{background:var(--surface2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:6px 12px;border-radius:99px;font-size:11px;font-family:'DM Mono',monospace;border:1px solid var(--border2);color:var(--muted);cursor:pointer;transition:all .15s;background:var(--surface)}
 .chip.on{background:var(--accent);color:#0f1117;border-color:var(--accent);font-weight:500}
-/* Material section cards */
+/* Material sections */
 .mat-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
-.mat-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
+.mat-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer}
 .mat-header-left{display:flex;align-items:center;gap:10px}
 .mat-header-title{font-size:13px;font-weight:600}
 .mat-header-sub{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px}
@@ -82,34 +76,34 @@ select option{background:var(--surface2)}
 .mat-toggle::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:all .2s}
 .mat-toggle.on{background:var(--accent)}
 .mat-toggle.on::after{left:18px;background:#0f1117}
-.mat-body{padding:14px;display:none}
+.mat-body{padding:14px;border-top:1px solid var(--border);display:none}
 .mat-body.on{display:block}
 /* Result cards */
 .res-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .res-card-title{font-size:12px;font-family:'DM Mono',monospace;color:var(--accent2);margin-bottom:10px;letter-spacing:.3px}
 .row-item{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border)}
 .row-item:last-child{border-bottom:none;padding-bottom:0}
-.row-item .k{font-size:11px;color:var(--muted)}
-.row-item .v{font-size:13px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text)}
+.row-item .k{font-size:11px;color:var(--muted);flex:1}
+.row-item .v{font-size:13px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);text-align:right}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.stat{background:var(--surface2);border-radius:var(--r-sm);padding:12px;border:1px solid var(--border)}
+.stat{background:var(--surface2);border-radius:var(--rsm);padding:12px;border:1px solid var(--border)}
 .stat .sl{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.5px;text-transform:uppercase}
 .stat .sv{font-size:20px;font-weight:700;margin-top:3px}
 .stat .su{font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
 /* Notices */
-.notice{background:rgba(200,240,74,.07);border:1px solid rgba(200,240,74,.2);border-radius:var(--r-sm);padding:11px 13px;font-size:12px;color:var(--accent);line-height:1.6}
-.err-box{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.35);border-radius:var(--r-sm);padding:11px 13px;font-size:12px;color:var(--danger);line-height:1.6;display:none}
-.warn-box{background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.3);border-radius:var(--r-sm);padding:10px 13px;font-size:12px;color:var(--warn);line-height:1.6;display:none}
+.notice{background:rgba(200,240,74,.07);border:1px solid rgba(200,240,74,.2);border-radius:var(--rsm);padding:11px 13px;font-size:12px;color:var(--accent);line-height:1.6}
+.info-box{background:rgba(96,180,255,.07);border:1px solid rgba(96,180,255,.25);border-radius:var(--rsm);padding:11px 13px;font-size:12px;color:var(--info);line-height:1.7}
+.err-box{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.35);border-radius:var(--rsm);padding:11px 13px;font-size:12px;color:var(--danger);line-height:1.6;display:none}
+.warn-box{background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.3);border-radius:var(--rsm);padding:10px 13px;font-size:12px;color:var(--warn);line-height:1.6}
 .val-err{font-size:10px;color:var(--danger);font-family:'DM Mono',monospace;margin-top:3px;display:none}
 /* Log */
-.log{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px;font-family:'DM Mono',monospace;font-size:10px;color:var(--accent2);line-height:1.9;max-height:100px;overflow-y:auto}
+.log{background:var(--bg);border:1px solid var(--border);border-radius:var(--rsm);padding:10px;font-family:'DM Mono',monospace;font-size:10px;color:var(--accent2);line-height:1.9;max-height:90px;overflow-y:auto}
 /* Misc */
 .div{height:1px;background:var(--border);margin:14px 0}
-.gap{height:10px}
-.gap-sm{height:6px}
+.gap{height:10px}.gap-sm{height:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(15,17,23,.3);border-top-color:#0f1117;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
-.upload-lbl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px;border-radius:var(--r-sm);font-size:12px;font-family:'DM Mono',monospace;color:var(--muted);border:1px dashed var(--border2);cursor:pointer;transition:all .15s;background:var(--surface)}
+.upload-lbl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px;border-radius:var(--rsm);font-size:12px;font-family:'DM Mono',monospace;color:var(--muted);border:1px dashed var(--border2);cursor:pointer;transition:all .15s;background:var(--surface)}
 .upload-lbl:active{background:var(--surface2)}
 .empty{text-align:center;padding:50px 20px;color:var(--muted)}
 .empty svg{width:44px;height:44px;margin-bottom:12px;opacity:.35}
@@ -117,18 +111,26 @@ select option{background:var(--surface2)}
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
-.section-title{font-size:11px;font-weight:700;color:var(--text);font-family:'DM Mono',monospace;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;margin-top:2px}
+.sec-title{font-size:10px;font-weight:700;color:var(--text);font-family:'DM Mono',monospace;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+/* Mode selector */
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mode-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .2s;text-align:center}
+.mode-card.on{border-color:var(--accent);background:rgba(200,240,74,.06)}
+.mode-card svg{width:24px;height:24px;margin:0 auto 6px;display:block}
+.mode-card .mc-title{font-size:13px;font-weight:600}
+.mode-card .mc-sub{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px}
+/* Dimension hint overlay on camera */
+.dim-confirm{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:14px;display:none;margin-top:10px}
+.dim-confirm.on{display:block}
+.dim-confirm-title{font-size:12px;font-family:'DM Mono',monospace;color:var(--accent);margin-bottom:10px}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="hdr">
     <div class="hdr-row">
-      <div>
-        <h1>Material<span>Calc</span></h1>
-        <p>paint · plaster · primer · putty · tiles</p>
-      </div>
-      <span class="badge">AI POWERED</span>
+      <div><h1>Material<span>Calc</span></h1><p>paint · plaster · primer · putty · tiles</p></div>
+      <span class="badge">PRO</span>
     </div>
   </div>
   <div class="tabs">
@@ -138,16 +140,20 @@ select option{background:var(--surface2)}
   </div>
   <div class="content">
 
-    <!-- ═══════════════ CAMERA PANE ═══════════════ -->
+    <!-- ══════════════════ CAMERA TAB ══════════════════ -->
     <div class="pane on" id="pane-camera">
-      <div class="notice">Point camera at the full wall or room. AI auto-detects dimensions, openings &amp; surface condition.</div>
-      <div class="gap"></div>
+
+      <div class="info-box" style="margin-bottom:12px">
+        ℹ️ <strong>How it works:</strong> Take a photo of your room. The app measures using standard room references (door ≈ 2.1m, standard ceiling ≈ 2.8m). Then confirm or adjust the detected dimensions before calculating.
+      </div>
+
+      <!-- Camera view -->
       <div class="cam-wrap" id="camWrap">
         <video id="videoEl" autoplay playsinline muted></video>
-        <img id="capturedImg" alt="Captured room">
+        <img id="capturedImg" alt="Room">
         <div class="cam-idle" id="camIdle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <p>Tap "Start Camera"</p>
+          <p>Tap "Start Camera"<br>or upload a photo</p>
         </div>
         <div class="scan-line" id="scanLine"></div>
         <div class="corners" id="corners">
@@ -156,20 +162,85 @@ select option{background:var(--surface2)}
         </div>
       </div>
       <div class="gap"></div>
+
       <div class="row2">
         <button class="btn btn-outline btn-sm" onclick="startCam()" id="startBtn">▶ Start Camera</button>
         <button class="btn btn-outline btn-sm" onclick="capture()" id="capBtn" disabled>⊙ Capture</button>
       </div>
-      <div class="gap"></div>
+      <div class="gap-sm"></div>
       <label class="upload-lbl">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
-        Upload photo instead
-        <input type="file" accept="image/*" style="display:none" onchange="upload(event)">
+        Upload photo from gallery
+        <input type="file" accept="image/*" style="display:none" onchange="uploadImg(event)">
       </label>
+
       <div class="div"></div>
 
-      <!-- Room type -->
-      <div class="lbl">Room Type</div>
+      <!-- After photo — dim confirm box -->
+      <div class="dim-confirm on" id="dimConfirm">
+        <div class="dim-confirm-title">📐 Confirm / Adjust Dimensions</div>
+        <div class="warn-box" style="margin-bottom:10px;font-size:11px">
+          Estimated from photo. Adjust if you know exact measurements — this directly affects accuracy.
+        </div>
+        <div class="row3">
+          <div><div class="sub-lbl">Length (m)</div><input type="number" id="camL" placeholder="4.5" min="0.5" max="100" step="0.1" value="4.5"></div>
+          <div><div class="sub-lbl">Width (m)</div><input type="number" id="camW" placeholder="3.5" min="0.5" max="100" step="0.1" value="3.5"></div>
+          <div><div class="sub-lbl">Height (m)</div><input type="number" id="camH" placeholder="2.8" min="1" max="10" step="0.1" value="2.8"></div>
+        </div>
+        <div class="gap-sm"></div>
+        <div class="row2">
+          <div><div class="sub-lbl">No. of windows</div><input type="number" id="camWinN" placeholder="2" min="0" max="20" value="2"></div>
+          <div><div class="sub-lbl">Window size</div>
+            <select id="camWinSz">
+              <option value="0.81">Small 0.9×0.9m</option>
+              <option value="1.44" selected>Std 1.2×1.2m</option>
+              <option value="2.25">Large 1.5×1.5m</option>
+              <option value="custom">Custom…</option>
+            </select>
+          </div>
+        </div>
+        <div id="camWinCustom" style="display:none;margin-top:7px">
+          <div class="row2">
+            <div><div class="sub-lbl">Win W (m)</div><input type="number" id="camWinW" placeholder="1.2" step="0.1" min="0.3"></div>
+            <div><div class="sub-lbl">Win H (m)</div><input type="number" id="camWinH" placeholder="1.2" step="0.1" min="0.3"></div>
+          </div>
+        </div>
+        <div class="gap-sm"></div>
+        <div class="row2">
+          <div><div class="sub-lbl">No. of doors</div><input type="number" id="camDoorN" placeholder="1" min="0" max="10" value="1"></div>
+          <div><div class="sub-lbl">Door size</div>
+            <select id="camDoorSz">
+              <option value="1.89" selected>Std 0.9×2.1m</option>
+              <option value="2.1">Wide 1.0×2.1m</option>
+              <option value="2.4">Double 1.2×2.0m</option>
+              <option value="custom">Custom…</option>
+            </select>
+          </div>
+        </div>
+        <div id="camDoorCustom" style="display:none;margin-top:7px">
+          <div class="row2">
+            <div><div class="sub-lbl">Door W (m)</div><input type="number" id="camDoorW" placeholder="0.9" step="0.1" min="0.5"></div>
+            <div><div class="sub-lbl">Door H (m)</div><input type="number" id="camDoorH" placeholder="2.1" step="0.1" min="1.5"></div>
+          </div>
+        </div>
+        <div class="gap-sm"></div>
+        <div class="sub-lbl">Surface condition</div>
+        <div class="chips" id="camCondChips">
+          <span class="chip on" onclick="pick(this,'camCond','new')">New wall</span>
+          <span class="chip" onclick="pick(this,'camCond','good')">Good</span>
+          <span class="chip" onclick="pick(this,'camCond','fair')">Fair</span>
+          <span class="chip" onclick="pick(this,'camCond','poor')">Poor</span>
+        </div>
+        <div class="gap-sm"></div>
+        <div class="sub-lbl">Include ceiling?</div>
+        <div class="chips" id="camCeilChips">
+          <span class="chip on" onclick="pick(this,'camCeil','yes')">Yes</span>
+          <span class="chip" onclick="pick(this,'camCeil','no')">No</span>
+        </div>
+      </div>
+
+      <div class="div"></div>
+      <div class="sec-title">Room Type</div>
       <div class="chips" id="camRtChips">
         <span class="chip on" onclick="pick(this,'camRt','bedroom')">Bedroom</span>
         <span class="chip" onclick="pick(this,'camRt','living')">Living room</span>
@@ -178,163 +249,160 @@ select option{background:var(--surface2)}
         <span class="chip" onclick="pick(this,'camRt','hall')">Hall</span>
         <span class="chip" onclick="pick(this,'camRt','office')">Office</span>
       </div>
-      <div class="gap"></div>
 
-      <!-- 5 material sections for camera mode -->
-      <div class="section-title">Select &amp; Configure Materials</div>
+      <div class="div"></div>
+      <div class="sec-title">Select &amp; Configure Materials</div>
 
-      <!-- PAINT -->
+      <!-- PAINT cam -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('cam-paint')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">🎨</span>
-            <div><div class="mat-header-title">Paint</div><div class="mat-header-sub">Interior emulsion / distemper</div></div>
-          </div>
-          <div class="mat-toggle on" id="tog-cam-paint"></div>
+        <div class="mat-header" onclick="toggleMat('cp')">
+          <div class="mat-header-left"><span style="font-size:20px">🎨</span>
+            <div><div class="mat-header-title">Paint</div><div class="mat-header-sub">Area-based — no thickness needed</div></div>
+          </div><div class="mat-toggle on" id="tog-cp"></div>
         </div>
-        <div class="mat-body on" id="body-cam-paint">
+        <div class="mat-body on" id="body-cp">
           <div class="row2">
             <div><div class="sub-lbl">Paint type</div>
-              <select id="cam-paint-type">
-                <option value="emulsion">Interior emulsion (11 sqm/L)</option>
-                <option value="distemper">Distemper (14 sqm/L)</option>
-                <option value="enamel">Enamel / gloss (12 sqm/L)</option>
-                <option value="texture">Texture paint (4 sqm/L)</option>
+              <select id="cp-ptype">
+                <option value="11">Interior emulsion (11 sqm/L)</option>
+                <option value="14">Distemper (14 sqm/L)</option>
+                <option value="12">Enamel/gloss (12 sqm/L)</option>
+                <option value="4">Texture paint (4 sqm/L)</option>
+                <option value="8">Exterior emulsion (8 sqm/L)</option>
               </select>
             </div>
             <div><div class="sub-lbl">No. of coats</div>
-              <select id="cam-paint-coats">
-                <option value="1">1 coat</option>
-                <option value="2" selected>2 coats</option>
-                <option value="3">3 coats</option>
+              <select id="cp-coats">
+                <option value="1">1 coat</option><option value="2" selected>2 coats</option><option value="3">3 coats</option>
               </select>
             </div>
           </div>
           <div class="gap-sm"></div>
-          <div class="sub-lbl">Surface</div>
-          <div class="chips" id="cam-paint-surface">
-            <span class="chip on" onclick="pick(this,'camPaintSurf','walls')">Walls only</span>
-            <span class="chip" onclick="pick(this,'camPaintSurf','ceiling')">Ceiling only</span>
-            <span class="chip" onclick="pick(this,'camPaintSurf','both')">Walls + Ceiling</span>
+          <div class="sub-lbl">Apply on</div>
+          <div class="chips" id="cp-surf-chips">
+            <span class="chip on" onclick="pick(this,'cpSurf','walls')">Walls only</span>
+            <span class="chip" onclick="pick(this,'cpSurf','ceiling')">Ceiling only</span>
+            <span class="chip" onclick="pick(this,'cpSurf','both')">Walls + Ceiling</span>
           </div>
-          <div class="notice" style="margin-top:8px;font-size:11px">ℹ️ Paint coverage is by area only — no thickness input needed.</div>
+          <div class="notice" style="margin-top:8px;font-size:11px">ℹ️ Paint = area × coats ÷ coverage rate. Thickness not applicable.</div>
         </div>
       </div>
 
-      <!-- PRIMER -->
+      <!-- PRIMER cam -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('cam-primer')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">💧</span>
-            <div><div class="mat-header-title">Primer</div><div class="mat-header-sub">Wall / wood / metal primer</div></div>
-          </div>
-          <div class="mat-toggle on" id="tog-cam-primer"></div>
+        <div class="mat-header" onclick="toggleMat('cpr')">
+          <div class="mat-header-left"><span style="font-size:20px">💧</span>
+            <div><div class="mat-header-title">Primer</div><div class="mat-header-sub">Wall / acrylic / alkali primer</div></div>
+          </div><div class="mat-toggle on" id="tog-cpr"></div>
         </div>
-        <div class="mat-body on" id="body-cam-primer">
+        <div class="mat-body on" id="body-cpr">
           <div class="row2">
             <div><div class="sub-lbl">Primer type</div>
-              <select id="cam-primer-type">
-                <option value="wall">Wall primer (13 sqm/L)</option>
-                <option value="acrylic">Acrylic primer (10 sqm/L)</option>
-                <option value="alkali">Alkali resistant (11 sqm/L)</option>
+              <select id="cpr-ptype">
+                <option value="13">Wall primer (13 sqm/L)</option>
+                <option value="10">Acrylic primer (10 sqm/L)</option>
+                <option value="11">Alkali resistant (11 sqm/L)</option>
+                <option value="9">Damp proof (9 sqm/L)</option>
               </select>
             </div>
             <div><div class="sub-lbl">Coats</div>
-              <select id="cam-primer-coats">
-                <option value="1" selected>1 coat</option>
-                <option value="2">2 coats</option>
-              </select>
+              <select id="cpr-coats"><option value="1" selected>1 coat</option><option value="2">2 coats</option></select>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PLASTER -->
+      <!-- PLASTER cam -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('cam-plaster')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">🧱</span>
+        <div class="mat-header" onclick="toggleMat('cpl')">
+          <div class="mat-header-left"><span style="font-size:20px">🧱</span>
             <div><div class="mat-header-title">Plaster</div><div class="mat-header-sub">Cement / gypsum plaster</div></div>
-          </div>
-          <div class="mat-toggle on" id="tog-cam-plaster"></div>
+          </div><div class="mat-toggle on" id="tog-cpl"></div>
         </div>
-        <div class="mat-body on" id="body-cam-plaster">
+        <div class="mat-body on" id="body-cpl">
           <div class="row2">
             <div><div class="sub-lbl">Plaster type</div>
-              <select id="cam-plaster-type">
-                <option value="cement12">Cement 12mm (20kg/sqm)</option>
-                <option value="cement20">Cement 20mm (33kg/sqm)</option>
-                <option value="gypsum10">Gypsum 10mm (11kg/sqm)</option>
-                <option value="gypsum6">Gypsum 6mm (7kg/sqm)</option>
+              <select id="cpl-ptype">
+                <option value="20">Cement 12mm (20 kg/sqm)</option>
+                <option value="33">Cement 20mm (33 kg/sqm)</option>
+                <option value="11">Gypsum 10mm (11 kg/sqm)</option>
+                <option value="7">Gypsum 6mm (7 kg/sqm)</option>
               </select>
             </div>
             <div><div class="sub-lbl">Mix ratio</div>
-              <select id="cam-plaster-mix">
-                <option value="1:3">1:3 (rich)</option>
-                <option value="1:4" selected>1:4 (standard)</option>
-                <option value="1:6">1:6 (lean)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PUTTY -->
-      <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('cam-putty')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">🔧</span>
-            <div><div class="mat-header-title">Wall Putty</div><div class="mat-header-sub">White cement / acrylic putty</div></div>
-          </div>
-          <div class="mat-toggle" id="tog-cam-putty"></div>
-        </div>
-        <div class="mat-body" id="body-cam-putty">
-          <div class="row2">
-            <div><div class="sub-lbl">Putty type</div>
-              <select id="cam-putty-type">
-                <option value="white">White cement putty (1 kg/sqm/mm)</option>
-                <option value="acrylic">Acrylic putty (0.8 kg/sqm/mm)</option>
-                <option value="polymer">Polymer putty (0.9 kg/sqm/mm)</option>
-              </select>
-            </div>
-            <div><div class="sub-lbl">Thickness (mm)</div>
-              <select id="cam-putty-thick">
-                <option value="1">1 mm (finish)</option>
-                <option value="1.5">1.5 mm</option>
-                <option value="2" selected>2 mm (standard)</option>
-                <option value="3">3 mm (repair)</option>
+              <select id="cpl-mix">
+                <option value="3">1:3 rich mix</option>
+                <option value="4" selected>1:4 standard</option>
+                <option value="6">1:6 lean mix</option>
               </select>
             </div>
           </div>
           <div class="gap-sm"></div>
-          <div class="sub-lbl">No. of coats</div>
-          <div class="chips">
-            <span class="chip on" onclick="pick(this,'camPuttyCoats','2')">2 coats</span>
-            <span class="chip" onclick="pick(this,'camPuttyCoats','3')">3 coats</span>
+          <div class="sub-lbl">Scope</div>
+          <div class="chips" id="cpl-scope-chips">
+            <span class="chip on" onclick="pick(this,'cplScope','full')">Full walls</span>
+            <span class="chip" onclick="pick(this,'cplScope','repair')">Repair patches</span>
+          </div>
+          <div id="cpl-repair-row" style="display:none;margin-top:8px">
+            <div class="sub-lbl">Estimated repair %</div>
+            <select id="cpl-repair-pct"><option value="10">~10%</option><option value="25">~25%</option><option value="50">~50%</option></select>
           </div>
         </div>
       </div>
 
-      <!-- TILES -->
+      <!-- PUTTY cam -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('cam-tile')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">⬜</span>
-            <div><div class="mat-header-title">Tiles</div><div class="mat-header-sub">Floor / wall ceramic / vitrified</div></div>
-          </div>
-          <div class="mat-toggle" id="tog-cam-tile"></div>
+        <div class="mat-header" onclick="toggleMat('cpu')">
+          <div class="mat-header-left"><span style="font-size:20px">🔧</span>
+            <div><div class="mat-header-title">Wall Putty</div><div class="mat-header-sub">Thickness × area calculation</div></div>
+          </div><div class="mat-toggle" id="tog-cpu"></div>
         </div>
-        <div class="mat-body" id="body-cam-tile">
+        <div class="mat-body" id="body-cpu">
           <div class="row2">
-            <div><div class="sub-lbl">Tile type</div>
-              <select id="cam-tile-type">
-                <option value="floor">Floor tiles</option>
-                <option value="wall">Wall tiles</option>
-                <option value="both">Floor + Wall</option>
+            <div><div class="sub-lbl">Putty type</div>
+              <select id="cpu-ptype">
+                <option value="1.0">White cement (1.0 kg/sqm/mm)</option>
+                <option value="0.8">Acrylic (0.8 kg/sqm/mm)</option>
+                <option value="0.9">Polymer (0.9 kg/sqm/mm)</option>
               </select>
             </div>
+            <div><div class="sub-lbl">Thickness (mm) ★</div>
+              <select id="cpu-thick">
+                <option value="1">1 mm — finish</option>
+                <option value="1.5">1.5 mm</option>
+                <option value="2" selected>2 mm — standard</option>
+                <option value="3">3 mm — repair</option>
+                <option value="4">4 mm — heavy fill</option>
+              </select>
+            </div>
+          </div>
+          <div class="gap-sm"></div>
+          <div class="row2">
+            <div><div class="sub-lbl">No. of coats</div>
+              <select id="cpu-coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option><option value="3">3 coats</option></select>
+            </div>
+            <div><div class="sub-lbl">Apply on</div>
+              <select id="cpu-surf"><option value="walls">Walls only</option><option value="ceiling">Ceiling only</option><option value="both">Walls + Ceiling</option></select>
+            </div>
+          </div>
+          <div class="notice" style="margin-top:8px;font-size:11px">★ Putty (kg) = area × rate × thickness(mm) × coats</div>
+        </div>
+      </div>
+
+      <!-- TILE cam -->
+      <div class="mat-section">
+        <div class="mat-header" onclick="toggleMat('ct')">
+          <div class="mat-header-left"><span style="font-size:20px">⬜</span>
+            <div><div class="mat-header-title">Tiles</div><div class="mat-header-sub">Floor / wall with size &amp; wastage</div></div>
+          </div><div class="mat-toggle" id="tog-ct"></div>
+        </div>
+        <div class="mat-body" id="body-ct">
+          <div class="row2">
+            <div><div class="sub-lbl">Tile application</div>
+              <select id="ct-app"><option value="floor">Floor tiles</option><option value="wall">Wall tiles</option><option value="both">Floor + Wall</option></select>
+            </div>
             <div><div class="sub-lbl">Tile size</div>
-              <select id="cam-tile-size">
+              <select id="ct-size" onchange="tileCustom('c')">
                 <option value="0.09">1×1 ft (30×30cm)</option>
                 <option value="0.186">1×2 ft (30×60cm)</option>
                 <option value="0.372" selected>2×2 ft (60×60cm)</option>
@@ -342,121 +410,105 @@ select option{background:var(--surface2)}
                 <option value="0.72">2×4 ft (60×120cm)</option>
                 <option value="0.9">3×3 ft (90×90cm)</option>
                 <option value="1.44">4×4 ft (120×120cm)</option>
-                <option value="custom">Custom size</option>
+                <option value="custom">Custom size…</option>
               </select>
             </div>
           </div>
-          <div id="cam-tile-custom" style="display:none;margin-top:8px">
+          <div id="ct-custom" style="display:none;margin-top:8px">
             <div class="row2">
-              <div><div class="sub-lbl">Width (cm)</div><input type="number" id="cam-tile-cw" placeholder="e.g. 80" min="10" max="200"></div>
-              <div><div class="sub-lbl">Height (cm)</div><input type="number" id="cam-tile-ch" placeholder="e.g. 80" min="10" max="200"></div>
+              <div><div class="sub-lbl">Width (cm)</div><input type="number" id="ct-cw" placeholder="80" min="10" max="200"></div>
+              <div><div class="sub-lbl">Height (cm)</div><input type="number" id="ct-ch" placeholder="80" min="10" max="200"></div>
             </div>
           </div>
           <div class="gap-sm"></div>
           <div class="row2">
             <div><div class="sub-lbl">Wastage %</div>
-              <select id="cam-tile-waste">
-                <option value="5">5% (simple room)</option>
-                <option value="10" selected>10% (standard)</option>
-                <option value="15">15% (diagonal cut)</option>
-                <option value="20">20% (complex pattern)</option>
+              <select id="ct-waste">
+                <option value="5">5% — simple room</option>
+                <option value="10" selected>10% — standard</option>
+                <option value="15">15% — diagonal</option>
+                <option value="20">20% — complex</option>
+                <option value="25">25% — heavy pattern</option>
               </select>
             </div>
-            <div><div class="sub-lbl">Adhesive / mortar</div>
-              <select id="cam-tile-adhesive">
-                <option value="cement">Cement mortar (incl)</option>
-                <option value="ready">Ready-mix adhesive</option>
-                <option value="epoxy">Epoxy adhesive</option>
+            <div><div class="sub-lbl">Grout joint (mm)</div>
+              <select id="ct-grout">
+                <option value="1.5">1.5mm rectified</option>
+                <option value="3" selected>3mm standard</option>
+                <option value="5">5mm rustic</option>
+                <option value="8">8mm large</option>
               </select>
+            </div>
+          </div>
+          <div class="gap-sm"></div>
+          <div class="row2">
+            <div><div class="sub-lbl">Adhesive type</div>
+              <select id="ct-adhesive">
+                <option value="cement">Cement mortar (4.5kg/sqm)</option>
+                <option value="ready">Ready-mix (3kg/sqm)</option>
+                <option value="epoxy">Epoxy (1.5kg/sqm)</option>
+              </select>
+            </div>
+            <div><div class="sub-lbl">Wall tile height (m)</div>
+              <input type="number" id="ct-wallH" placeholder="1.2" min="0" max="5" step="0.1" value="1.2">
             </div>
           </div>
         </div>
       </div>
 
-      <div id="logBox" style="display:none">
-        <div class="lbl" style="margin-bottom:5px">AI Analysis Log</div>
-        <div class="log" id="logEl"></div>
-        <div class="gap"></div>
-      </div>
       <div id="camErr" class="err-box"></div>
       <div class="gap"></div>
-      <button class="btn btn-primary" onclick="analyse()" id="analyseBtn" disabled>Analyse &amp; Calculate</button>
+      <button class="btn btn-primary" onclick="calcFromCamera()">Calculate Quantities</button>
       <div class="gap"></div>
     </div>
 
-    <!-- ═══════════════ MANUAL PANE ═══════════════ -->
+    <!-- ══════════════════ MANUAL TAB ══════════════════ -->
     <div class="pane" id="pane-manual">
-
-      <!-- Room dimensions -->
-      <div class="section-title">Room Dimensions</div>
+      <div class="sec-title">Room Dimensions</div>
       <div class="row3">
-        <div>
-          <div class="sub-lbl">Length (m)</div>
-          <input type="number" id="mLen" placeholder="4.5" min="0.5" max="100" step="0.1">
-          <div class="val-err" id="ve-mLen">Required</div>
-        </div>
-        <div>
-          <div class="sub-lbl">Width (m)</div>
-          <input type="number" id="mWid" placeholder="3.5" min="0.5" max="100" step="0.1">
-          <div class="val-err" id="ve-mWid">Required</div>
-        </div>
-        <div>
-          <div class="sub-lbl">Height (m)</div>
-          <input type="number" id="mHei" placeholder="2.8" min="1" max="15" step="0.1">
-          <div class="val-err" id="ve-mHei">Required</div>
-        </div>
+        <div><div class="sub-lbl">Length (m)</div><input type="number" id="mLen" placeholder="4.5" min="0.5" max="100" step="0.1"><div class="val-err" id="ve-mLen">Required</div></div>
+        <div><div class="sub-lbl">Width (m)</div><input type="number" id="mWid" placeholder="3.5" min="0.5" max="100" step="0.1"><div class="val-err" id="ve-mWid">Required</div></div>
+        <div><div class="sub-lbl">Height (m)</div><input type="number" id="mHei" placeholder="2.8" min="1" max="15" step="0.1"><div class="val-err" id="ve-mHei">Required</div></div>
       </div>
-
       <div class="div"></div>
-      <div class="section-title">Openings (to deduct)</div>
+      <div class="sec-title">Openings (deducted from wall area)</div>
       <div class="row2">
-        <div>
-          <div class="sub-lbl">No. of windows</div>
-          <input type="number" id="mWinCount" placeholder="0" min="0" max="20" value="0">
-          <div class="val-err" id="ve-mWinCount">Enter 0 if none</div>
-        </div>
-        <div>
-          <div class="sub-lbl">Window size</div>
-          <select id="mWinSize">
-            <option value="0.9">Small 0.9×0.9m</option>
-            <option value="1.5" selected>Standard 1.2×1.2m</option>
-            <option value="2.16">Large 1.5×1.5m</option>
-            <option value="custom">Custom</option>
+        <div><div class="sub-lbl">No. of windows</div><input type="number" id="mWinN" placeholder="0" min="0" max="20" value="0"><div class="val-err" id="ve-mWinN">Enter 0 if none</div></div>
+        <div><div class="sub-lbl">Window size</div>
+          <select id="mWinSz" onchange="document.getElementById('mWinCustom').style.display=this.value==='custom'?'block':'none'">
+            <option value="0.81">Small 0.9×0.9m</option>
+            <option value="1.44" selected>Std 1.2×1.2m</option>
+            <option value="2.25">Large 1.5×1.5m</option>
+            <option value="custom">Custom…</option>
           </select>
         </div>
       </div>
-      <div id="winCustom" style="display:none;margin-top:7px">
+      <div id="mWinCustom" style="display:none;margin-top:7px">
         <div class="row2">
-          <div><div class="sub-lbl">Win width (m)</div><input type="number" id="mWinW" placeholder="1.2" step="0.1" min="0.3"></div>
-          <div><div class="sub-lbl">Win height (m)</div><input type="number" id="mWinH" placeholder="1.2" step="0.1" min="0.3"></div>
+          <div><div class="sub-lbl">Win W (m)</div><input type="number" id="mWinW" placeholder="1.2" step="0.1" min="0.3"></div>
+          <div><div class="sub-lbl">Win H (m)</div><input type="number" id="mWinH" placeholder="1.2" step="0.1" min="0.3"></div>
         </div>
       </div>
       <div class="gap"></div>
       <div class="row2">
-        <div>
-          <div class="sub-lbl">No. of doors</div>
-          <input type="number" id="mDoorCount" placeholder="0" min="0" max="10" value="0">
-          <div class="val-err" id="ve-mDoorCount">Enter 0 if none</div>
-        </div>
-        <div>
-          <div class="sub-lbl">Door size</div>
-          <select id="mDoorSize">
-            <option value="1.68">Standard 0.9×1.9m</option>
+        <div><div class="sub-lbl">No. of doors</div><input type="number" id="mDoorN" placeholder="0" min="0" max="10" value="0"><div class="val-err" id="ve-mDoorN">Enter 0 if none</div></div>
+        <div><div class="sub-lbl">Door size</div>
+          <select id="mDoorSz" onchange="document.getElementById('mDoorCustom').style.display=this.value==='custom'?'block':'none'">
+            <option value="1.89" selected>Std 0.9×2.1m</option>
             <option value="2.1">Wide 1.0×2.1m</option>
             <option value="2.4">Double 1.2×2.0m</option>
-            <option value="custom">Custom</option>
+            <option value="custom">Custom…</option>
           </select>
         </div>
       </div>
-      <div id="doorCustom" style="display:none;margin-top:7px">
+      <div id="mDoorCustom" style="display:none;margin-top:7px">
         <div class="row2">
-          <div><div class="sub-lbl">Door width (m)</div><input type="number" id="mDoorW" placeholder="0.9" step="0.1" min="0.5"></div>
-          <div><div class="sub-lbl">Door height (m)</div><input type="number" id="mDoorH" placeholder="2.1" step="0.1" min="1.5"></div>
+          <div><div class="sub-lbl">Door W (m)</div><input type="number" id="mDoorW" placeholder="0.9" step="0.1" min="0.5"></div>
+          <div><div class="sub-lbl">Door H (m)</div><input type="number" id="mDoorH" placeholder="2.1" step="0.1" min="1.5"></div>
         </div>
       </div>
-
       <div class="div"></div>
-      <div class="section-title">Surface Condition</div>
+      <div class="sec-title">Surface Condition</div>
       <div class="chips" id="mCondChips">
         <span class="chip on" onclick="pick(this,'mCond','new')">New wall</span>
         <span class="chip" onclick="pick(this,'mCond','good')">Good</span>
@@ -469,73 +521,61 @@ select option{background:var(--surface2)}
         <span class="chip on" onclick="pick(this,'mCeil','yes')">Yes</span>
         <span class="chip" onclick="pick(this,'mCeil','no')">No</span>
       </div>
-
       <div class="div"></div>
-      <div class="section-title">Select &amp; Configure Materials</div>
+      <div class="sec-title">Select &amp; Configure Materials</div>
 
       <!-- PAINT manual -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('m-paint')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">🎨</span>
+        <div class="mat-header" onclick="toggleMat('mp')">
+          <div class="mat-header-left"><span style="font-size:20px">🎨</span>
             <div><div class="mat-header-title">Paint</div><div class="mat-header-sub">Area-based — no thickness</div></div>
-          </div>
-          <div class="mat-toggle on" id="tog-m-paint"></div>
+          </div><div class="mat-toggle on" id="tog-mp"></div>
         </div>
-        <div class="mat-body on" id="body-m-paint">
+        <div class="mat-body on" id="body-mp">
           <div class="row2">
             <div><div class="sub-lbl">Paint type</div>
-              <select id="m-paint-type">
+              <select id="mp-ptype">
                 <option value="11">Interior emulsion (11 sqm/L)</option>
                 <option value="14">Distemper (14 sqm/L)</option>
-                <option value="12">Enamel / gloss (12 sqm/L)</option>
+                <option value="12">Enamel/gloss (12 sqm/L)</option>
                 <option value="4">Texture paint (4 sqm/L)</option>
-                <option value="8">Exterior paint (8 sqm/L)</option>
+                <option value="8">Exterior (8 sqm/L)</option>
               </select>
             </div>
             <div><div class="sub-lbl">No. of coats</div>
-              <select id="m-paint-coats">
-                <option value="1">1 coat</option>
-                <option value="2" selected>2 coats</option>
-                <option value="3">3 coats</option>
-              </select>
+              <select id="mp-coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option><option value="3">3 coats</option></select>
             </div>
           </div>
           <div class="gap-sm"></div>
           <div class="sub-lbl">Apply on</div>
-          <div class="chips" id="m-paint-surf-chips">
-            <span class="chip on" onclick="pick(this,'mPaintSurf','walls')">Walls only</span>
-            <span class="chip" onclick="pick(this,'mPaintSurf','ceiling')">Ceiling only</span>
-            <span class="chip" onclick="pick(this,'mPaintSurf','both')">Walls + Ceiling</span>
+          <div class="chips" id="mp-surf-chips">
+            <span class="chip on" onclick="pick(this,'mpSurf','walls')">Walls only</span>
+            <span class="chip" onclick="pick(this,'mpSurf','ceiling')">Ceiling only</span>
+            <span class="chip" onclick="pick(this,'mpSurf','both')">Walls + Ceiling</span>
           </div>
-          <div class="notice" style="margin-top:8px;font-size:11px">ℹ️ Paint is calculated by area — thickness does not apply.</div>
+          <div class="notice" style="margin-top:8px;font-size:11px">ℹ️ Paint = area × coats ÷ coverage. No thickness input for paint.</div>
         </div>
       </div>
 
       <!-- PRIMER manual -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('m-primer')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">💧</span>
-            <div><div class="mat-header-title">Primer</div><div class="mat-header-sub">Wall / alkali primer</div></div>
-          </div>
-          <div class="mat-toggle on" id="tog-m-primer"></div>
+        <div class="mat-header" onclick="toggleMat('mpr')">
+          <div class="mat-header-left"><span style="font-size:20px">💧</span>
+            <div><div class="mat-header-title">Primer</div><div class="mat-header-sub">Wall / acrylic / alkali</div></div>
+          </div><div class="mat-toggle on" id="tog-mpr"></div>
         </div>
-        <div class="mat-body on" id="body-m-primer">
+        <div class="mat-body on" id="body-mpr">
           <div class="row2">
             <div><div class="sub-lbl">Primer type</div>
-              <select id="m-primer-type">
+              <select id="mpr-ptype">
                 <option value="13">Wall primer (13 sqm/L)</option>
-                <option value="10">Acrylic primer (10 sqm/L)</option>
+                <option value="10">Acrylic (10 sqm/L)</option>
                 <option value="11">Alkali resistant (11 sqm/L)</option>
-                <option value="9">Damp proof primer (9 sqm/L)</option>
+                <option value="9">Damp proof (9 sqm/L)</option>
               </select>
             </div>
             <div><div class="sub-lbl">Coats</div>
-              <select id="m-primer-coats">
-                <option value="1" selected>1 coat</option>
-                <option value="2">2 coats</option>
-              </select>
+              <select id="mpr-coats"><option value="1" selected>1 coat</option><option value="2">2 coats</option></select>
             </div>
           </div>
         </div>
@@ -543,68 +583,56 @@ select option{background:var(--surface2)}
 
       <!-- PLASTER manual -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('m-plaster')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">🧱</span>
-            <div><div class="mat-header-title">Plaster</div><div class="mat-header-sub">Cement / gypsum</div></div>
-          </div>
-          <div class="mat-toggle on" id="tog-m-plaster"></div>
+        <div class="mat-header" onclick="toggleMat('mpl')">
+          <div class="mat-header-left"><span style="font-size:20px">🧱</span>
+            <div><div class="mat-header-title">Plaster</div><div class="mat-header-sub">Cement / gypsum, mix ratio</div></div>
+          </div><div class="mat-toggle on" id="tog-mpl"></div>
         </div>
-        <div class="mat-body on" id="body-m-plaster">
+        <div class="mat-body on" id="body-mpl">
           <div class="row2">
             <div><div class="sub-lbl">Plaster type</div>
-              <select id="m-plaster-type" onchange="updatePlasterHelp()">
-                <option value="cement12">Cement 12mm (20kg/sqm)</option>
-                <option value="cement20">Cement 20mm (33kg/sqm)</option>
-                <option value="gypsum10">Gypsum 10mm (11kg/sqm)</option>
-                <option value="gypsum6">Gypsum 6mm (7kg/sqm)</option>
+              <select id="mpl-ptype">
+                <option value="20">Cement 12mm (20 kg/sqm)</option>
+                <option value="33">Cement 20mm (33 kg/sqm)</option>
+                <option value="11">Gypsum 10mm (11 kg/sqm)</option>
+                <option value="7">Gypsum 6mm (7 kg/sqm)</option>
               </select>
             </div>
             <div><div class="sub-lbl">Mix ratio</div>
-              <select id="m-plaster-mix">
-                <option value="3">1:3 (rich mix)</option>
-                <option value="4" selected>1:4 (standard)</option>
-                <option value="6">1:6 (lean mix)</option>
-              </select>
+              <select id="mpl-mix"><option value="3">1:3 rich</option><option value="4" selected>1:4 standard</option><option value="6">1:6 lean</option></select>
             </div>
           </div>
           <div class="gap-sm"></div>
           <div class="sub-lbl">Plaster scope</div>
-          <div class="chips" id="m-plaster-scope-chips">
-            <span class="chip on" onclick="pick(this,'mPlasterScope','full')">Full walls</span>
-            <span class="chip" onclick="pick(this,'mPlasterScope','repair')">Repair patches</span>
+          <div class="chips" id="mpl-scope-chips">
+            <span class="chip on" onclick="pick(this,'mplScope','full');document.getElementById('mpl-repair-row').style.display='none'">Full walls</span>
+            <span class="chip" onclick="pick(this,'mplScope','repair');document.getElementById('mpl-repair-row').style.display='block'">Repair patches</span>
           </div>
-          <div id="m-plaster-repair-pct" style="display:none;margin-top:8px">
-            <div class="sub-lbl">Repair area (%)</div>
-            <select id="m-plaster-repair-pct-val">
-              <option value="10">~10%</option>
-              <option value="25">~25%</option>
-              <option value="50">~50%</option>
-            </select>
+          <div id="mpl-repair-row" style="display:none;margin-top:8px">
+            <div class="sub-lbl">Repair coverage %</div>
+            <select id="mpl-repair-pct"><option value="10">~10%</option><option value="25">~25%</option><option value="50">~50%</option></select>
           </div>
         </div>
       </div>
 
       <!-- PUTTY manual -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('m-putty')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">🔧</span>
-            <div><div class="mat-header-title">Wall Putty</div><div class="mat-header-sub">Thickness matters here</div></div>
-          </div>
-          <div class="mat-toggle" id="tog-m-putty"></div>
+        <div class="mat-header" onclick="toggleMat('mu')">
+          <div class="mat-header-left"><span style="font-size:20px">🔧</span>
+            <div><div class="mat-header-title">Wall Putty</div><div class="mat-header-sub">Thickness required ★</div></div>
+          </div><div class="mat-toggle" id="tog-mu"></div>
         </div>
-        <div class="mat-body" id="body-m-putty">
+        <div class="mat-body" id="body-mu">
           <div class="row2">
             <div><div class="sub-lbl">Putty type</div>
-              <select id="m-putty-type">
-                <option value="1.0">White cement putty (1.0 kg/sqm/mm)</option>
-                <option value="0.8">Acrylic putty (0.8 kg/sqm/mm)</option>
-                <option value="0.9">Polymer putty (0.9 kg/sqm/mm)</option>
+              <select id="mu-ptype">
+                <option value="1.0">White cement (1.0 kg/sqm/mm)</option>
+                <option value="0.8">Acrylic (0.8 kg/sqm/mm)</option>
+                <option value="0.9">Polymer (0.9 kg/sqm/mm)</option>
               </select>
             </div>
             <div><div class="sub-lbl">Thickness (mm) ★</div>
-              <select id="m-putty-thick">
+              <select id="mu-thick">
                 <option value="1">1 mm — finish coat</option>
                 <option value="1.5">1.5 mm</option>
                 <option value="2" selected>2 mm — standard</option>
@@ -616,44 +644,30 @@ select option{background:var(--surface2)}
           <div class="gap-sm"></div>
           <div class="row2">
             <div><div class="sub-lbl">No. of coats</div>
-              <select id="m-putty-coats">
-                <option value="1">1 coat</option>
-                <option value="2" selected>2 coats</option>
-                <option value="3">3 coats</option>
-              </select>
+              <select id="mu-coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option><option value="3">3 coats</option></select>
             </div>
             <div><div class="sub-lbl">Apply on</div>
-              <select id="m-putty-surface">
-                <option value="walls">Walls only</option>
-                <option value="ceiling">Ceiling only</option>
-                <option value="both">Walls + Ceiling</option>
-              </select>
+              <select id="mu-surf"><option value="walls">Walls only</option><option value="ceiling">Ceiling only</option><option value="both">Walls + Ceiling</option></select>
             </div>
           </div>
-          <div class="notice" style="margin-top:8px;font-size:11px">★ Putty quantity = area × thickness × coverage rate</div>
+          <div class="notice" style="margin-top:8px;font-size:11px">★ Putty (kg) = area × rate(kg/sqm/mm) × thickness(mm) × coats</div>
         </div>
       </div>
 
-      <!-- TILES manual -->
+      <!-- TILE manual -->
       <div class="mat-section">
-        <div class="mat-header" onclick="toggleMat('m-tile')">
-          <div class="mat-header-left">
-            <span style="font-size:20px">⬜</span>
-            <div><div class="mat-header-title">Tiles</div><div class="mat-header-sub">Multiple size &amp; type options</div></div>
-          </div>
-          <div class="mat-toggle" id="tog-m-tile"></div>
+        <div class="mat-header" onclick="toggleMat('mt')">
+          <div class="mat-header-left"><span style="font-size:20px">⬜</span>
+            <div><div class="mat-header-title">Tiles</div><div class="mat-header-sub">Size, wastage, grout, adhesive</div></div>
+          </div><div class="mat-toggle" id="tog-mt"></div>
         </div>
-        <div class="mat-body" id="body-m-tile">
+        <div class="mat-body" id="body-mt">
           <div class="row2">
-            <div><div class="sub-lbl">Tile application</div>
-              <select id="m-tile-type">
-                <option value="floor">Floor tiles</option>
-                <option value="wall">Wall tiles</option>
-                <option value="both">Floor + Wall</option>
-              </select>
+            <div><div class="sub-lbl">Application</div>
+              <select id="mt-app"><option value="floor">Floor tiles</option><option value="wall">Wall tiles</option><option value="both">Floor + Wall</option></select>
             </div>
             <div><div class="sub-lbl">Tile size</div>
-              <select id="m-tile-size" onchange="showTileCustom('m')">
+              <select id="mt-size" onchange="tileCustom('m')">
                 <option value="0.09">1×1 ft (30×30cm)</option>
                 <option value="0.186">1×2 ft (30×60cm)</option>
                 <option value="0.372" selected>2×2 ft (60×60cm)</option>
@@ -665,43 +679,38 @@ select option{background:var(--surface2)}
               </select>
             </div>
           </div>
-          <div id="m-tile-custom" style="display:none;margin-top:8px">
+          <div id="mt-custom" style="display:none;margin-top:8px">
             <div class="row2">
-              <div><div class="sub-lbl">Width (cm)</div><input type="number" id="m-tile-cw" placeholder="e.g. 80" min="10" max="200"></div>
-              <div><div class="sub-lbl">Height (cm)</div><input type="number" id="m-tile-ch" placeholder="e.g. 80" min="10" max="200"></div>
+              <div><div class="sub-lbl">Width (cm)</div><input type="number" id="mt-cw" placeholder="80" min="10" max="200"></div>
+              <div><div class="sub-lbl">Height (cm)</div><input type="number" id="mt-ch" placeholder="80" min="10" max="200"></div>
             </div>
           </div>
           <div class="gap-sm"></div>
           <div class="row2">
-            <div><div class="sub-lbl">Wastage allowance</div>
-              <select id="m-tile-waste">
-                <option value="5">5% — simple room</option>
-                <option value="10" selected>10% — standard</option>
-                <option value="15">15% — diagonal cut</option>
-                <option value="20">20% — complex</option>
-                <option value="25">25% — heavy pattern</option>
+            <div><div class="sub-lbl">Wastage %</div>
+              <select id="mt-waste">
+                <option value="5">5% — simple</option><option value="10" selected>10% — standard</option>
+                <option value="15">15% — diagonal</option><option value="20">20% — complex</option><option value="25">25% — heavy</option>
               </select>
             </div>
             <div><div class="sub-lbl">Grout joint (mm)</div>
-              <select id="m-tile-grout">
-                <option value="1.5">1.5mm (rectified)</option>
-                <option value="3" selected>3mm (standard)</option>
-                <option value="5">5mm (rustic)</option>
-                <option value="8">8mm (large format)</option>
+              <select id="mt-grout">
+                <option value="1.5">1.5mm rectified</option><option value="3" selected>3mm standard</option>
+                <option value="5">5mm rustic</option><option value="8">8mm large</option>
               </select>
             </div>
           </div>
           <div class="gap-sm"></div>
           <div class="row2">
             <div><div class="sub-lbl">Adhesive type</div>
-              <select id="m-tile-adhesive">
-                <option value="cement">Cement mortar</option>
-                <option value="ready">Ready-mix adhesive</option>
-                <option value="epoxy">Epoxy adhesive</option>
+              <select id="mt-adhesive">
+                <option value="cement">Cement mortar (4.5kg/sqm)</option>
+                <option value="ready">Ready-mix (3kg/sqm)</option>
+                <option value="epoxy">Epoxy (1.5kg/sqm)</option>
               </select>
             </div>
             <div><div class="sub-lbl">Wall tile height (m)</div>
-              <input type="number" id="m-tile-wallH" placeholder="1.2" min="0" max="5" step="0.1" value="1.2">
+              <input type="number" id="mt-wallH" placeholder="1.2" min="0" max="5" step="0.1" value="1.2">
             </div>
           </div>
         </div>
@@ -712,7 +721,7 @@ select option{background:var(--surface2)}
       <div class="gap"></div>
     </div>
 
-    <!-- ═══════════════ RESULTS PANE ═══════════════ -->
+    <!-- ══════════════════ RESULTS TAB ══════════════════ -->
     <div class="pane" id="pane-results">
       <div id="noRes" class="empty">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -728,78 +737,60 @@ select option{background:var(--surface2)}
         <div class="gap"></div>
       </div>
     </div>
-
   </div>
 </div>
+
 <script>
-// ─── State ───────────────────────────────────────────────────────────────────
-const S = {
-  camRt:'bedroom', mCond:'new', mCeil:'yes', mPaintSurf:'walls',
-  mPlasterScope:'full', camPaintSurf:'walls', camPuttyCoats:'2',
-  mats: { // camera mat toggles
-    'cam-paint':true,'cam-primer':true,'cam-plaster':true,'cam-putty':false,'cam-tile':false
-  },
-  mmats: { // manual mat toggles
-    'm-paint':true,'m-primer':true,'m-plaster':true,'m-putty':false,'m-tile':false
-  }
+// ── State ───────────────────────────────────────────────────────────────────
+const S={
+  camRt:'bedroom', camCond:'new', camCeil:'yes',
+  cpSurf:'walls', cplScope:'full',
+  mCond:'new', mCeil:'yes',
+  mpSurf:'walls', mplScope:'full',
+  mats:{cp:true,cpr:true,cpl:true,cpu:false,ct:false},
+  mmats:{mp:true,mpr:true,mpl:true,mu:false,mt:false}
 };
 
-// ─── Tabs ─────────────────────────────────────────────────────────────────────
+// ── Tab switcher ─────────────────────────────────────────────────────────────
 function tab(t){
   document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
   document.getElementById('pane-'+t).classList.add('on');
-  ['camera','manual','results'].forEach((n,i)=>{
-    if(n===t) document.querySelectorAll('.tab-btn')[i].classList.add('on');
-  });
+  ['camera','manual','results'].forEach((n,i)=>{if(n===t)document.querySelectorAll('.tab-btn')[i].classList.add('on')});
 }
 
-// ─── Generic chip pick ────────────────────────────────────────────────────────
+// ── Chip picker ──────────────────────────────────────────────────────────────
 function pick(el,key,val){
   el.closest('.chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
   el.classList.add('on'); S[key]=val;
-  // special handling
-  if(key==='mPlasterScope'){
-    document.getElementById('m-plaster-repair-pct').style.display = val==='repair'?'block':'none';
-  }
 }
 
-// ─── Material section toggles ────────────────────────────────────────────────
+// ── Material toggle ──────────────────────────────────────────────────────────
 function toggleMat(id){
-  const tog = document.getElementById('tog-'+id);
-  const body = document.getElementById('body-'+id);
-  const isOn = tog.classList.toggle('on');
-  body.classList.toggle('on', isOn);
-  // update state
-  if(S.mats.hasOwnProperty(id)) S.mats[id]=isOn;
-  if(S.mmats.hasOwnProperty(id)) S.mmats[id]=isOn;
+  const tog=document.getElementById('tog-'+id);
+  const body=document.getElementById('body-'+id);
+  const on=tog.classList.toggle('on');
+  body.classList.toggle('on',on);
+  if(S.mats.hasOwnProperty(id)) S.mats[id]=on;
+  if(S.mmats.hasOwnProperty(id)) S.mmats[id]=on;
 }
 
-// ─── Custom tile size show/hide ───────────────────────────────────────────────
-document.getElementById('cam-tile-size').addEventListener('change',function(){
-  document.getElementById('cam-tile-custom').style.display = this.value==='custom'?'block':'none';
-});
-function showTileCustom(pfx){
-  const v = document.getElementById(pfx+'-tile-size').value;
-  document.getElementById(pfx+'-tile-custom').style.display = v==='custom'?'block':'none';
+// ── Tile custom size ─────────────────────────────────────────────────────────
+function tileCustom(pfx){
+  const id=pfx==='c'?'ct':'mt';
+  const v=document.getElementById(id+'-size').value;
+  document.getElementById(id+'-custom').style.display=v==='custom'?'block':'none';
 }
-document.getElementById('mWinSize').addEventListener('change',function(){
-  document.getElementById('winCustom').style.display = this.value==='custom'?'block':'none';
-});
-document.getElementById('mDoorSize').addEventListener('change',function(){
-  document.getElementById('doorCustom').style.display = this.value==='custom'?'block':'none';
-});
+document.getElementById('camWinSz').onchange=function(){document.getElementById('camWinCustom').style.display=this.value==='custom'?'block':'none'};
+document.getElementById('camDoorSz').onchange=function(){document.getElementById('camDoorCustom').style.display=this.value==='custom'?'block':'none'};
 
-// ─── Camera functions ─────────────────────────────────────────────────────────
+// ── Camera start/capture ─────────────────────────────────────────────────────
 async function startCam(){
   const err=document.getElementById('camErr'); err.style.display='none';
   try{
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}
-    });
-    S.stream=stream;
+    S.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
     const v=document.getElementById('videoEl');
-    v.srcObject=stream; v.style.display='block';
+    v.srcObject=S.stream; v.style.display='block';
     document.getElementById('camIdle').style.display='none';
     document.getElementById('capturedImg').style.display='none';
     document.getElementById('scanLine').classList.add('on');
@@ -807,7 +798,7 @@ async function startCam(){
     document.getElementById('capBtn').disabled=false;
   }catch(e){
     err.style.display='block';
-    err.innerHTML='⚠️ Camera access denied or not available.<br>Please tap "Upload photo instead" to select an image from your gallery.';
+    err.innerHTML='⚠️ Camera access denied.<br>Please tap "Upload photo from gallery" below, or use the Manual tab with a tape measure.';
   }
 }
 function capture(){
@@ -822,9 +813,10 @@ function capture(){
   const img=document.getElementById('capturedImg');
   img.src=S.img; img.style.display='block';
   document.getElementById('corners').classList.add('on');
-  document.getElementById('analyseBtn').disabled=false;
+  // Show dim confirm box
+  document.getElementById('dimConfirm').classList.add('on');
 }
-function upload(e){
+function uploadImg(e){
   const file=e.target.files[0]; if(!file) return;
   const r=new FileReader();
   r.onload=ev=>{
@@ -835,373 +827,271 @@ function upload(e){
     const img=document.getElementById('capturedImg');
     img.src=S.img; img.style.display='block';
     document.getElementById('corners').classList.add('on');
-    document.getElementById('analyseBtn').disabled=false;
+    document.getElementById('dimConfirm').classList.add('on');
   };
   r.readAsDataURL(file);
 }
 
-// ─── Log helper ───────────────────────────────────────────────────────────────
-function addLog(msg){
-  document.getElementById('logBox').style.display='block';
-  const el=document.getElementById('logEl');
-  el.innerHTML+=msg+'\n'; el.scrollTop=el.scrollHeight;
-}
-
-// ─── AI Analysis ─────────────────────────────────────────────────────────────
-async function analyse(){
-  if(!S.img) return;
-  const btn=document.getElementById('analyseBtn');
-  const errEl=document.getElementById('camErr');
-  errEl.style.display='none';
-  btn.disabled=true;
-  btn.innerHTML='<span class="spin"></span>Analysing image…';
-  document.getElementById('logEl').innerHTML='';
-
-  // Collect camera settings
-  const paintType=document.getElementById('cam-paint-type').value;
-  const paintCoats=document.getElementById('cam-paint-coats').value;
-  const primerType=document.getElementById('cam-primer-type').value;
-  const primerCoats=document.getElementById('cam-primer-coats').value;
-  const plasterType=document.getElementById('cam-plaster-type').value;
-  const puttyType=document.getElementById('cam-putty-type').value;
-  const puttyThick=document.getElementById('cam-putty-thick').value;
-  const tileType=document.getElementById('cam-tile-type').value;
-  let tileSqm=parseFloat(document.getElementById('cam-tile-size').value);
-  if(isNaN(tileSqm)){
-    const cw=parseFloat(document.getElementById('cam-tile-cw').value)||60;
-    const ch=parseFloat(document.getElementById('cam-tile-ch').value)||60;
-    tileSqm=(cw/100)*(ch/100);
-  }
-  const tileWaste=document.getElementById('cam-tile-waste').value;
-  const tileAdhesive=document.getElementById('cam-tile-adhesive').value;
-
-  const activeMats=Object.entries(S.mats).filter(([k,v])=>v).map(([k])=>k.replace('cam-','')).join(', ');
-
-  addLog('> sending image to Claude AI…');
-
-  const paintCovMap={emulsion:11,distemper:14,enamel:12,texture:4,exterior:8};
-  const primerCovMap={wall:13,acrylic:10,alkali:11,damp:9};
-  const plasterKgMap={cement12:20,cement20:33,gypsum10:11,gypsum6:7};
-  const puttyRateMap={'1.0':1.0,'0.8':0.8,'0.9':0.9};
-
-  const prompt = `You are an expert Indian construction quantity surveyor. Analyse this room photo carefully.
-
-Room type: ${S.camRt}
-Active materials: ${activeMats}
-Settings:
-- Paint: ${paintType}, ${paintCoats} coats, coverage ${paintCovMap[paintType.split(' ')[0]]||11} sqm/L, apply on: ${S.camPaintSurf}
-- Primer: ${primerType}, ${primerCoats} coats
-- Plaster: ${plasterType}, kg/sqm = ${plasterKgMap[plasterType]||20}
-- Putty: ${puttyType}, thickness ${puttyThick}mm, ${S.camPuttyCoats} coats
-- Tiles: ${tileType}, tile area ${tileSqm} sqm/tile, ${tileWaste}% wastage, adhesive: ${tileAdhesive}
-
-From the image:
-1. Estimate length, width, height (metres) using visual scale cues (door ~2.1m, ceiling tile ~0.6m)
-2. Count windows and doors
-3. Assess surface condition (new/good/fair/poor)
-4. Calculate only active materials
-
-Formulas:
-- wallArea = 2*(L+W)*H - (windows*winArea) - (doors*doorArea)
-- ceilingArea = L*W
-- paintArea = wallArea if walls, ceilingArea if ceiling, both if both
-- paintLitres = paintArea * coats / coverage
-- plasterBags = wallArea * kgPerSqm / 50
-- puttyKg = puttyArea * puttyRate * thicknessMm * coats
-- tileCount = (tileArea / tileSqm) * (1 + waste/100)
-- groutKg = tileArea * 0.3 (approx)
-- tileAdhesiveKg = tileArea * 4.5 (cement mortar) or 3 (ready-mix)
-
-Return ONLY compact valid JSON, no markdown or explanation:
-{"dims":{"l":number,"w":number,"h":number},"windows":number,"winArea":number,"doors":number,"doorArea":number,"condition":"new|good|fair|poor","wallArea":number,"ceilingArea":number,"confidence":"high|medium|low","results":{"paint":{"area":number,"litres":number,"coats":number,"tins4L":number,"pails10L":number,"type":"string"},"primer":{"area":number,"litres":number,"coats":number,"tins4L":number},"plaster":{"area":number,"bags50kg":number,"sandCuFt":number,"kgTotal":number},"putty":{"area":number,"kg":number,"thickMm":number,"coats":number,"bags40kg":number},"tiles":{"floorSqm":number,"wallSqm":number,"totalWithWaste":number,"pieces":number,"groutKg":number,"adhesiveKg":number,"adhesiveType":"string"}},"note":"one concise sentence"}`;
-
-  try {
-    addLog('> detecting room geometry & surfaces…');
-    const b64=S.img.split(',')[1];
-    const mime=S.img.startsWith('data:image/png')?'image/png':'image/jpeg';
-
-    let res, data;
-    try {
-      res = await fetch('https://api.anthropic.com/v1/messages',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          model:'claude-sonnet-4-20250514',
-          max_tokens:1200,
-          messages:[{role:'user',content:[
-            {type:'image',source:{type:'base64',media_type:mime,data:b64}},
-            {type:'text',text:prompt}
-          ]}]
-        })
-      });
-    } catch(fetchErr) {
-      throw new Error('Network error: Could not connect to AI server. Please check your internet connection and try again.');
-    }
-
-    if(!res.ok){
-      let errMsg='';
-      try{ const ed=await res.json(); errMsg=ed.error?.message||''; }catch(e){}
-      if(res.status===401) throw new Error('API authentication error. The app API key may be missing or invalid.');
-      if(res.status===429) throw new Error('Too many requests. Please wait a moment and try again.');
-      if(res.status===413) throw new Error('Image too large. Please use a smaller or lower-resolution photo.');
-      if(res.status>=500) throw new Error('AI server error ('+res.status+'). Please try again in a few seconds.');
-      throw new Error('Request failed (HTTP '+res.status+'): '+errMsg);
-    }
-
-    data = await res.json();
-    if(data.error) throw new Error('AI error: '+data.error.message);
-
-    addLog('> parsing AI response…');
-    const raw=data.content.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim();
-
-    let p;
-    try { p=JSON.parse(raw); }
-    catch(e){ throw new Error('Could not parse AI response. Please try again with a clearer photo.'); }
-
-    addLog(`> room: ${p.dims.l}m × ${p.dims.w}m × ${p.dims.h}m`);
-    addLog(`> openings: ${p.windows} window(s) @ ${p.winArea||1.5}sqm, ${p.doors} door(s) @ ${p.doorArea||1.9}sqm`);
-    addLog(`> wall area: ${p.wallArea.toFixed(1)} sqm | ceiling: ${p.ceilingArea.toFixed(1)} sqm`);
-    addLog(`> surface: ${p.condition} | confidence: ${p.confidence.toUpperCase()}`);
-    addLog('> calculation complete ✓');
-
-    // inject settings into results for display
-    p.results._settings={paintType,primerType,plasterType,puttyType,puttyThick,tileType,tileSqm,tileWaste,tileAdhesive};
-    showResults(p, S.mats, 'cam');
-    btn.innerHTML='✓ Done — see Results';
-    btn.disabled=false;
-    tab('results');
-  } catch(err){
-    addLog('> ✗ ERROR: '+err.message);
-    errEl.style.display='block';
-    errEl.innerHTML='⚠️ '+err.message;
-    btn.innerHTML='↺ Retry Analysis';
-    btn.disabled=false;
-  }
-}
-
-// ─── Validation helpers ───────────────────────────────────────────────────────
-function req(id,label){
+// ── Validation ────────────────────────────────────────────────────────────────
+function reqNum(id,label){
   const el=document.getElementById(id);
   const ve=document.getElementById('ve-'+id);
-  const val=parseFloat(el.value);
-  if(isNaN(val)||val<=0){
-    el.classList.add('invalid');
-    if(ve){ve.textContent=label+' is required';ve.style.display='block';}
-    return false;
-  }
-  el.classList.remove('invalid');
-  if(ve) ve.style.display='none';
-  return true;
+  const v=parseFloat(el.value);
+  if(isNaN(v)||v<=0){el.classList.add('invalid');if(ve){ve.textContent=label+' required';ve.style.display='block';}return false;}
+  el.classList.remove('invalid');if(ve)ve.style.display='none';return true;
 }
-function reqInt(id,label){
+function reqNN(id,label){// non-negative int
   const el=document.getElementById(id);
   const ve=document.getElementById('ve-'+id);
-  const val=el.value.trim();
-  if(val===''||isNaN(parseInt(val))||parseInt(val)<0){
-    el.classList.add('invalid');
-    if(ve){ve.textContent=label;ve.style.display='block';}
-    return false;
-  }
-  el.classList.remove('invalid');
-  if(ve) ve.style.display='none';
-  return true;
+  const v=el.value.trim();
+  if(v===''||isNaN(parseInt(v))||parseInt(v)<0){el.classList.add('invalid');if(ve){ve.textContent=label;ve.style.display='block';}return false;}
+  el.classList.remove('invalid');if(ve)ve.style.display='none';return true;
 }
 
-// ─── Manual Calculation ───────────────────────────────────────────────────────
-function calcManual(){
-  const errEl=document.getElementById('manErr'); errEl.style.display='none';
-  // Validate all required fields
-  let valid=true;
-  valid=req('mLen','Length')&&valid;
-  valid=req('mWid','Width')&&valid;
-  valid=req('mHei','Height')&&valid;
-  valid=reqInt('mWinCount','Enter 0 if none')&&valid;
-  valid=reqInt('mDoorCount','Enter 0 if none')&&valid;
-  if(!valid){
-    errEl.style.display='block';
-    errEl.innerHTML='⚠️ Please fill in all required fields above (marked in red).';
-    errEl.scrollIntoView({behavior:'smooth',block:'center'});
+// ── Shared calc engine ────────────────────────────────────────────────────────
+function calcEngine(L,W,H,winN,winSqm,doorN,doorSqm,inclCeil,
+  paintOn,paintCov,paintCoats,paintSurf,
+  primerOn,primerCov,primerCoats,
+  plasterOn,plasterKg,plasterMix,plasterScope,plasterRepairPct,
+  puttyOn,puttyRate,puttyThick,puttyCoats,puttySurf,
+  tileOn,tileApp,tileSqmPer,tileWasteP,groutJoint,adhesiveType,wallTileH
+){
+  const wallArea=Math.max(0,+(2*(L+W)*H - winN*winSqm - doorN*doorSqm).toFixed(2));
+  const ceilArea=inclCeil ? +(L*W).toFixed(2) : 0;
+  const floorArea=+(L*W).toFixed(2);
+
+  // PAINT
+  let paintRes=null;
+  if(paintOn){
+    const pArea=paintSurf==='walls'?wallArea:paintSurf==='ceiling'?ceilArea:wallArea+ceilArea;
+    const litres=+(pArea*paintCoats/paintCov).toFixed(1);
+    paintRes={area:pArea,litres,coats:paintCoats,tins4L:Math.ceil(litres/4),pails10L:Math.ceil(litres/10)};
+  }
+
+  // PRIMER
+  let primerRes=null;
+  if(primerOn){
+    const pArea=paintSurf==='walls'?wallArea:paintSurf==='ceiling'?ceilArea:wallArea+ceilArea;
+    const litres=+(pArea*primerCoats/primerCov).toFixed(1);
+    primerRes={area:pArea,litres,coats:primerCoats,tins4L:Math.ceil(litres/4)};
+  }
+
+  // PLASTER
+  let plasterRes=null;
+  if(plasterOn){
+    let pArea=wallArea;
+    if(plasterScope==='repair') pArea=+(wallArea*plasterRepairPct/100).toFixed(2);
+    const kgTotal=+(pArea*plasterKg).toFixed(0);
+    const bags50kg=Math.ceil(kgTotal/50);
+    const sandCuFt=+(bags50kg*0.04*plasterMix).toFixed(1);
+    plasterRes={area:pArea,kgTotal,bags50kg,sandCuFt,mix:`1:${plasterMix}`};
+  }
+
+  // PUTTY
+  let puttyRes=null;
+  if(puttyOn){
+    const pArea=puttySurf==='walls'?wallArea:puttySurf==='ceiling'?ceilArea:wallArea+ceilArea;
+    const kg=+(pArea*puttyRate*puttyThick*puttyCoats).toFixed(1);
+    puttyRes={area:pArea,kg,thickMm:puttyThick,coats:puttyCoats,bags40kg:Math.ceil(kg/40)};
+  }
+
+  // TILES
+  let tileRes=null;
+  if(tileOn){
+    const wallTileSqm=(tileApp==='wall'||tileApp==='both') ? +(wallArea*(wallTileH/H)).toFixed(2) : 0;
+    const totalRaw=tileApp==='floor'?floorArea:tileApp==='wall'?wallTileSqm:+(floorArea+wallTileSqm).toFixed(2);
+    const totalWaste=+(totalRaw*(1+tileWasteP)).toFixed(2);
+    const pieces=Math.ceil(totalWaste/tileSqmPer);
+    const groutKg=+(totalRaw*0.3*(groutJoint/3)).toFixed(1);
+    const adhKgPerSqm=adhesiveType==='cement'?4.5:adhesiveType==='ready'?3:1.5;
+    const adhesiveKg=+(totalRaw*adhKgPerSqm).toFixed(1);
+    tileRes={floorSqm:floorArea,wallSqm:wallTileSqm,totalRaw,totalWaste,pieces,groutKg,adhesiveKg,adhesiveType};
+  }
+
+  return{wallArea,ceilArea,floorArea,
+    paint:paintRes,primer:primerRes,plaster:plasterRes,putty:puttyRes,tiles:tileRes};
+}
+
+// ── Camera calculate ──────────────────────────────────────────────────────────
+function calcFromCamera(){
+  const err=document.getElementById('camErr'); err.style.display='none';
+  const L=parseFloat(document.getElementById('camL').value);
+  const W=parseFloat(document.getElementById('camW').value);
+  const H=parseFloat(document.getElementById('camH').value);
+  if(isNaN(L)||L<=0||isNaN(W)||W<=0||isNaN(H)||H<=0){
+    err.style.display='block';
+    err.innerHTML='⚠️ Please enter valid room dimensions in the "Confirm / Adjust Dimensions" box above.';
+    document.getElementById('dimConfirm').scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
+  const winN=parseInt(document.getElementById('camWinN').value)||0;
+  let winSqm=parseFloat(document.getElementById('camWinSz').value);
+  if(isNaN(winSqm)){const ww=parseFloat(document.getElementById('camWinW').value)||1.2,wh=parseFloat(document.getElementById('camWinH').value)||1.2;winSqm=ww*wh;}
+  const doorN=parseInt(document.getElementById('camDoorN').value)||0;
+  let doorSqm=parseFloat(document.getElementById('camDoorSz').value);
+  if(isNaN(doorSqm)){const dw=parseFloat(document.getElementById('camDoorW').value)||0.9,dh=parseFloat(document.getElementById('camDoorH').value)||2.1;doorSqm=dw*dh;}
+  const inclCeil=S.camCeil==='yes';
+
+  // paint
+  const paintCov=parseFloat(document.getElementById('cp-ptype').value);
+  const paintCoats=parseInt(document.getElementById('cp-coats').value);
+  // primer
+  const primerCov=parseFloat(document.getElementById('cpr-ptype').value);
+  const primerCoats=parseInt(document.getElementById('cpr-coats').value);
+  // plaster
+  const plasterKg=parseFloat(document.getElementById('cpl-ptype').value);
+  const plasterMix=parseInt(document.getElementById('cpl-mix').value);
+  const plasterRepairPct=S.cplScope==='repair'?parseInt(document.getElementById('cpl-repair-pct').value):100;
+  // putty
+  const puttyRate=parseFloat(document.getElementById('cpu-ptype').value);
+  const puttyThick=parseFloat(document.getElementById('cpu-thick').value);
+  const puttyCoats=parseInt(document.getElementById('cpu-coats').value);
+  const puttySurf=document.getElementById('cpu-surf').value;
+  // tile
+  let tileSqmPer=parseFloat(document.getElementById('ct-size').value);
+  if(isNaN(tileSqmPer)){const cw=parseFloat(document.getElementById('ct-cw').value)||60,ch=parseFloat(document.getElementById('ct-ch').value)||60;tileSqmPer=(cw/100)*(ch/100);}
+  const tileApp=document.getElementById('ct-app').value;
+  const tileWasteP=parseFloat(document.getElementById('ct-waste').value)/100;
+  const groutJoint=parseFloat(document.getElementById('ct-grout').value);
+  const adhesiveType=document.getElementById('ct-adhesive').value;
+  const wallTileH=parseFloat(document.getElementById('ct-wallH').value)||1.2;
+
+  const res=calcEngine(L,W,H,winN,winSqm,doorN,doorSqm,inclCeil,
+    S.mats.cp,paintCov,paintCoats,S.cpSurf,
+    S.mats.cpr,primerCov,primerCoats,
+    S.mats.cpl,plasterKg,plasterMix,S.cplScope,plasterRepairPct,
+    S.mats.cpu,puttyRate,puttyThick,puttyCoats,puttySurf,
+    S.mats.ct,tileApp,tileSqmPer,tileWasteP,groutJoint,adhesiveType,wallTileH
+  );
+
+  const paintTypeLabel=document.getElementById('cp-ptype').options[document.getElementById('cp-ptype').selectedIndex].text;
+  showResults({L,W,H,winN,doorN,cond:S.camCond,inclCeil,res,paintTypeLabel,source:'camera'});
+  tab('results');
+}
+
+// ── Manual calculate ──────────────────────────────────────────────────────────
+function calcManual(){
+  const err=document.getElementById('manErr'); err.style.display='none';
+  let ok=true;
+  ok=reqNum('mLen','Length')&&ok;
+  ok=reqNum('mWid','Width')&&ok;
+  ok=reqNum('mHei','Height')&&ok;
+  ok=reqNN('mWinN','Enter 0 if none')&&ok;
+  ok=reqNN('mDoorN','Enter 0 if none')&&ok;
+  if(!ok){err.style.display='block';err.innerHTML='⚠️ Please correct the fields highlighted in red above.';return;}
 
   const L=parseFloat(document.getElementById('mLen').value);
   const W=parseFloat(document.getElementById('mWid').value);
   const H=parseFloat(document.getElementById('mHei').value);
-  const winCount=parseInt(document.getElementById('mWinCount').value)||0;
-  const doorCount=parseInt(document.getElementById('mDoorCount').value)||0;
+  const winN=parseInt(document.getElementById('mWinN').value)||0;
+  let winSqm=parseFloat(document.getElementById('mWinSz').value);
+  if(isNaN(winSqm)){const ww=parseFloat(document.getElementById('mWinW').value)||1.2,wh=parseFloat(document.getElementById('mWinH').value)||1.2;winSqm=ww*wh;}
+  const doorN=parseInt(document.getElementById('mDoorN').value)||0;
+  let doorSqm=parseFloat(document.getElementById('mDoorSz').value);
+  if(isNaN(doorSqm)){const dw=parseFloat(document.getElementById('mDoorW').value)||0.9,dh=parseFloat(document.getElementById('mDoorH').value)||2.1;doorSqm=dw*dh;}
+  const inclCeil=S.mCeil==='yes';
 
-  // Window area
-  let winSqm=parseFloat(document.getElementById('mWinSize').value);
-  if(isNaN(winSqm)){
-    const ww=parseFloat(document.getElementById('mWinW').value)||1.2;
-    const wh=parseFloat(document.getElementById('mWinH').value)||1.2;
-    winSqm=ww*wh;
-  }
-  // Door area
-  let doorSqm=parseFloat(document.getElementById('mDoorSize').value);
-  if(isNaN(doorSqm)){
-    const dw=parseFloat(document.getElementById('mDoorW').value)||0.9;
-    const dh=parseFloat(document.getElementById('mDoorH').value)||2.1;
-    doorSqm=dw*dh;
-  }
+  const paintCov=parseFloat(document.getElementById('mp-ptype').value);
+  const paintCoats=parseInt(document.getElementById('mp-coats').value);
+  const primerCov=parseFloat(document.getElementById('mpr-ptype').value);
+  const primerCoats=parseInt(document.getElementById('mpr-coats').value);
+  const plasterKg=parseFloat(document.getElementById('mpl-ptype').value);
+  const plasterMix=parseInt(document.getElementById('mpl-mix').value);
+  const plasterRepairPct=S.mplScope==='repair'?parseInt(document.getElementById('mpl-repair-pct').value):100;
+  const puttyRate=parseFloat(document.getElementById('mu-ptype').value);
+  const puttyThick=parseFloat(document.getElementById('mu-thick').value);
+  const puttyCoats=parseInt(document.getElementById('mu-coats').value);
+  const puttySurf=document.getElementById('mu-surf').value;
+  let tileSqmPer=parseFloat(document.getElementById('mt-size').value);
+  if(isNaN(tileSqmPer)){const cw=parseFloat(document.getElementById('mt-cw').value)||60,ch=parseFloat(document.getElementById('mt-ch').value)||60;tileSqmPer=(cw/100)*(ch/100);}
+  const tileApp=document.getElementById('mt-app').value;
+  const tileWasteP=parseFloat(document.getElementById('mt-waste').value)/100;
+  const groutJoint=parseFloat(document.getElementById('mt-grout').value);
+  const adhesiveType=document.getElementById('mt-adhesive').value;
+  const wallTileH=parseFloat(document.getElementById('mt-wallH').value)||1.2;
 
-  const wallArea=Math.max(0,+(2*(L+W)*H - winCount*winSqm - doorCount*doorSqm).toFixed(2));
-  const ceilArea=S.mCeil==='yes' ? +(L*W).toFixed(2) : 0;
+  const res=calcEngine(L,W,H,winN,winSqm,doorN,doorSqm,inclCeil,
+    S.mmats.mp,paintCov,paintCoats,S.mpSurf,
+    S.mmats.mpr,primerCov,primerCoats,
+    S.mmats.mpl,plasterKg,plasterMix,S.mplScope,plasterRepairPct,
+    S.mmats.mu,puttyRate,puttyThick,puttyCoats,puttySurf,
+    S.mmats.mt,tileApp,tileSqmPer,tileWasteP,groutJoint,adhesiveType,wallTileH
+  );
 
-  // Paint
-  const paintCov=parseFloat(document.getElementById('m-paint-type').value);
-  const paintCoats=parseInt(document.getElementById('m-paint-coats').value);
-  const paintSurf=S.mPaintSurf;
-  const paintArea=paintSurf==='walls'?wallArea:paintSurf==='ceiling'?ceilArea:wallArea+ceilArea;
-  const paintLitres=+(paintArea*paintCoats/paintCov).toFixed(1);
-
-  // Primer
-  const primerCov=parseFloat(document.getElementById('m-primer-type').value);
-  const primerCoats=parseInt(document.getElementById('m-primer-coats').value);
-  const primerArea=paintArea; // same surface as paint
-  const primerLitres=+(primerArea*primerCoats/primerCov).toFixed(1);
-
-  // Plaster
-  const plasterTypeVal=document.getElementById('m-plaster-type').value;
-  const plasterKgMap2={cement12:20,cement20:33,gypsum10:11,gypsum6:7};
-  const plasterKg=plasterKgMap2[plasterTypeVal]||20;
-  const mixRatio=parseInt(document.getElementById('m-plaster-mix').value);
-  const plasterScope=S.mPlasterScope;
-  let plasterArea=wallArea;
-  if(plasterScope==='repair'){
-    const pct=parseInt(document.getElementById('m-plaster-repair-pct-val').value)/100;
-    plasterArea=+(wallArea*pct).toFixed(2);
-  }
-  const plasterTotal=+(plasterArea*plasterKg).toFixed(0);
-  const plasterBags=Math.ceil(plasterTotal/50);
-  const sandRatio=mixRatio;
-  const sandCuFt=+(plasterBags*0.04*sandRatio).toFixed(1);
-
-  // Putty
-  const puttyRate=parseFloat(document.getElementById('m-putty-type').value);
-  const puttyThick=parseFloat(document.getElementById('m-putty-thick').value);
-  const puttyCoats=parseInt(document.getElementById('m-putty-coats').value);
-  const puttySurface=document.getElementById('m-putty-surface').value;
-  const puttyArea=puttySurface==='walls'?wallArea:puttySurface==='ceiling'?ceilArea:wallArea+ceilArea;
-  const puttyKg=+(puttyArea*puttyRate*puttyThick*puttyCoats).toFixed(1);
-
-  // Tiles
-  const tileType=document.getElementById('m-tile-type').value;
-  let tileSqmPer=parseFloat(document.getElementById('m-tile-size').value);
-  if(isNaN(tileSqmPer)){
-    const cw=parseFloat(document.getElementById('m-tile-cw').value)||60;
-    const ch=parseFloat(document.getElementById('m-tile-ch').value)||60;
-    tileSqmPer=(cw/100)*(ch/100);
-  }
-  const tileWasteP=parseFloat(document.getElementById('m-tile-waste').value)/100;
-  const groutJoint=parseFloat(document.getElementById('m-tile-grout').value);
-  const tileAdhesive=document.getElementById('m-tile-adhesive').value;
-  const wallTileH=parseFloat(document.getElementById('m-tile-wallH').value)||1.2;
-  const floorSqm=+(L*W).toFixed(2);
-  const wallTileSqm=tileType==='wall'||tileType==='both' ? +(wallArea*(wallTileH/H)).toFixed(2) : 0;
-  const totalTileArea=tileType==='floor'?floorSqm:tileType==='wall'?wallTileSqm:floorSqm+wallTileSqm;
-  const totalWithWaste=+(totalTileArea*(1+tileWasteP)).toFixed(2);
-  const pieces=Math.ceil(totalWithWaste/tileSqmPer);
-  const groutKg=+(totalTileArea*0.3*(groutJoint/3)).toFixed(1);
-  const adhesiveKg=tileAdhesive==='cement'?+(totalTileArea*4.5).toFixed(1):tileAdhesive==='ready'?+(totalTileArea*3).toFixed(1):+(totalTileArea*1.5).toFixed(1);
-
-  const p={
-    dims:{l:L,w:W,h:H},
-    windows:winCount, winArea:winSqm,
-    doors:doorCount, doorArea:doorSqm,
-    condition:S.mCond,
-    wallArea, ceilingArea:ceilArea,
-    confidence:'high',
-    results:{
-      paint:{area:paintArea,litres:paintLitres,coats:paintCoats,tins4L:Math.ceil(paintLitres/4),pails10L:Math.ceil(paintLitres/10),type:document.getElementById('m-paint-type').options[document.getElementById('m-paint-type').selectedIndex].text},
-      primer:{area:primerArea,litres:primerLitres,coats:primerCoats,tins4L:Math.ceil(primerLitres/4)},
-      plaster:{area:plasterArea,bags50kg:plasterBags,sandCuFt,kgTotal:plasterTotal},
-      putty:{area:puttyArea,kg:puttyKg,thickMm:puttyThick,coats:puttyCoats,bags40kg:Math.ceil(puttyKg/40)},
-      tiles:{floorSqm,wallSqm:wallTileSqm,totalWithWaste,pieces,groutKg,adhesiveKg,adhesiveType:tileAdhesive}
-    },
-    note:`Manual: ${L}×${W}×${H}m, ${S.mCond} condition, ${winCount} window(s), ${doorCount} door(s)${S.mCeil==='yes'?', ceiling included':''}.`
-  };
-
-  showResults(p, S.mmats, 'manual');
+  const paintTypeLabel=document.getElementById('mp-ptype').options[document.getElementById('mp-ptype').selectedIndex].text;
+  showResults({L,W,H,winN,doorN,cond:S.mCond,inclCeil,res,paintTypeLabel,source:'manual'});
   tab('results');
 }
 
-// ─── Show Results ─────────────────────────────────────────────────────────────
-function showResults(p, mats, src){
+// ── Render results ────────────────────────────────────────────────────────────
+function showResults(d){
+  const {L,W,H,winN,doorN,cond,inclCeil,res,paintTypeLabel,source}=d;
   document.getElementById('noRes').style.display='none';
   document.getElementById('resContent').style.display='block';
 
   document.getElementById('statGrid').innerHTML=`
-    <div class="stat"><div class="sl">WALL AREA</div><div class="sv">${p.wallArea.toFixed(1)}<span class="su">sqm</span></div></div>
-    <div class="stat"><div class="sl">CEILING AREA</div><div class="sv">${p.ceilingArea.toFixed(1)}<span class="su">sqm</span></div></div>
-    <div class="stat"><div class="sl">ROOM ${p.dims.l}×${p.dims.w}m</div><div class="sv">${(p.dims.l*p.dims.w).toFixed(1)}<span class="su">sqm</span></div></div>
-    <div class="stat"><div class="sl">HEIGHT</div><div class="sv">${p.dims.h}<span class="su">m</span></div></div>
+    <div class="stat"><div class="sl">WALL AREA</div><div class="sv">${res.wallArea.toFixed(1)}<span class="su">sqm</span></div></div>
+    <div class="stat"><div class="sl">CEILING AREA</div><div class="sv">${res.ceilArea.toFixed(1)}<span class="su">sqm</span></div></div>
+    <div class="stat"><div class="sl">${L}×${W} m FLOOR</div><div class="sv">${res.floorArea.toFixed(1)}<span class="su">sqm</span></div></div>
+    <div class="stat"><div class="sl">HEIGHT</div><div class="sv">${H}<span class="su">m</span></div></div>
   `;
 
-  const r=p.results; let html='';
-  const keyPaint=src==='cam'?'cam-paint':'m-paint';
-  const keyPrimer=src==='cam'?'cam-primer':'m-primer';
-  const keyPlaster=src==='cam'?'cam-plaster':'m-plaster';
-  const keyPutty=src==='cam'?'cam-putty':'m-putty';
-  const keyTile=src==='cam'?'cam-tile':'m-tile';
-
-  if(mats[keyPaint]&&r.paint) html+=resCard('🎨 PAINT',[
-    ['Type',r.paint.type||'Interior emulsion'],
-    ['Coats',r.paint.coats+' coats'],
-    ['Area to paint',r.paint.area.toFixed(1)+' sqm'],
-    ['Litres required',r.paint.litres+' L'],
-    ['4L tins needed',r.paint.tins4L+' tins'],
-    ['10L pails needed',r.paint.pails10L+' pails'],
+  let html='';
+  if(res.paint) html+=rc('🎨 PAINT',[
+    ['Type',paintTypeLabel.split('(')[0].trim()],
+    ['Coats',res.paint.coats+' coats'],
+    ['Area to paint',res.paint.area.toFixed(1)+' sqm'],
+    ['Litres required',res.paint.litres+' L'],
+    ['4L tins',res.paint.tins4L+' tins'],
+    ['10L pails',res.paint.pails10L+' pails'],
   ]);
-  if(mats[keyPrimer]&&r.primer) html+=resCard('💧 PRIMER',[
-    ['Coats',r.primer.coats+' coat(s)'],
-    ['Area',r.primer.area.toFixed(1)+' sqm'],
-    ['Litres required',r.primer.litres+' L'],
-    ['4L tins needed',r.primer.tins4L+' tins'],
+  if(res.primer) html+=rc('💧 PRIMER',[
+    ['Coats',res.primer.coats+' coat(s)'],
+    ['Area',res.primer.area.toFixed(1)+' sqm'],
+    ['Litres required',res.primer.litres+' L'],
+    ['4L tins',res.primer.tins4L+' tins'],
   ]);
-  if(mats[keyPlaster]&&r.plaster) html+=resCard('🧱 PLASTER',[
-    ['Area to plaster',r.plaster.area.toFixed(1)+' sqm'],
-    ['Total cement kg',r.plaster.kgTotal+' kg'],
-    ['50 kg bags',r.plaster.bags50kg+' bags'],
-    ['Sand required',r.plaster.sandCuFt.toFixed(1)+' cubic ft'],
+  if(res.plaster) html+=rc('🧱 PLASTER',[
+    ['Area plastered',res.plaster.area.toFixed(1)+' sqm'],
+    ['Mix ratio',res.plaster.mix],
+    ['Total cement',res.plaster.kgTotal+' kg'],
+    ['50 kg bags',res.plaster.bags50kg+' bags'],
+    ['Sand required',res.plaster.sandCuFt.toFixed(1)+' cu.ft'],
   ]);
-  if(mats[keyPutty]&&r.putty) html+=resCard('🔧 WALL PUTTY',[
-    ['Thickness applied',r.putty.thickMm+' mm'],
-    ['No. of coats',r.putty.coats+' coats'],
-    ['Area',r.putty.area.toFixed(1)+' sqm'],
-    ['Kg required',r.putty.kg+' kg'],
-    ['40 kg bags',r.putty.bags40kg+' bags'],
+  if(res.putty) html+=rc('🔧 WALL PUTTY',[
+    ['Thickness',res.putty.thickMm+' mm'],
+    ['Coats',res.putty.coats+' coats'],
+    ['Area',res.putty.area.toFixed(1)+' sqm'],
+    ['Total kg',res.putty.kg+' kg'],
+    ['40 kg bags',res.putty.bags40kg+' bags'],
   ]);
-  if(mats[keyTile]&&r.tiles) html+=resCard('⬜ TILES',[
-    ['Floor area',r.tiles.floorSqm.toFixed(1)+' sqm'],
-    ['Wall tile area',(r.tiles.wallSqm||0).toFixed(1)+' sqm'],
-    ['Total + wastage',r.tiles.totalWithWaste.toFixed(1)+' sqm'],
-    ['Tile pieces',r.tiles.pieces+' pcs'],
-    ['Grout required',r.tiles.groutKg.toFixed(1)+' kg'],
-    ['Adhesive / mortar',r.tiles.adhesiveKg.toFixed(1)+' kg ('+r.tiles.adhesiveType+')'],
+  if(res.tiles) html+=rc('⬜ TILES',[
+    ['Floor area',res.tiles.floorSqm.toFixed(1)+' sqm'],
+    ['Wall tile area',res.tiles.wallSqm.toFixed(1)+' sqm'],
+    ['Total (no waste)',res.tiles.totalRaw.toFixed(1)+' sqm'],
+    ['Total with wastage',res.tiles.totalWaste.toFixed(1)+' sqm'],
+    ['No. of tiles',res.tiles.pieces+' pieces'],
+    ['Grout required',res.tiles.groutKg+' kg'],
+    ['Adhesive / mortar',res.tiles.adhesiveKg+' kg ('+res.tiles.adhesiveType+')'],
   ]);
 
-  if(!html) html='<div class="notice">No materials selected. Go back and enable at least one material.</div>';
+  if(!html) html='<div class="warn-box">No materials selected. Go back and enable at least one material section.</div>';
   document.getElementById('matCards').innerHTML=html;
   document.getElementById('resNotes').innerHTML=
-    `SOURCE: ${src==='cam'?'AI camera analysis':'Manual entry'} | CONFIDENCE: ${p.confidence||'high'}<br>`+
-    `ROOM: ${p.dims.l}×${p.dims.w}×${p.dims.h}m | Walls: ${p.wallArea.toFixed(1)}sqm | Ceiling: ${p.ceilingArea.toFixed(1)}sqm<br>`+
-    `NOTE: ${p.note||''}<br>`+
-    `Coverage rates: paint=varies by type, primer=varies, plaster 12mm=20kg/sqm, putty=rate×thickness×coats<br>`+
-    `Add 5–10% buffer. Verify all quantities on-site with contractor.`;
+    `SOURCE: ${source.toUpperCase()} | ROOM: ${L}×${W}×${H}m | ${winN} window(s), ${doorN} door(s)<br>`+
+    `SURFACE: ${cond} | CEILING: ${inclCeil?'included':'excluded'}<br>`+
+    `RATES: paint varies by type · primer varies · plaster 12mm=20kg/sqm · putty=rate×thick×coats<br>`+
+    `Add 5–10% safety buffer. Verify on-site with contractor before ordering.`;
 }
 
-function resCard(title,rows){
-  return `<div class="res-card"><div class="res-card-title">${title}</div>`+
+function rc(title,rows){
+  return`<div class="res-card"><div class="res-card-title">${title}</div>`+
     rows.map(([k,v])=>`<div class="row-item"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')+
   `</div>`;
 }
-
 function shareResult(){
-  if(navigator.share){
-    const txt=document.getElementById('resNotes').innerText;
-    navigator.share({title:'Material Estimate',text:txt});
-  } else { window.print(); }
+  if(navigator.share){navigator.share({title:'Material Estimate',text:document.getElementById('resNotes').innerText});}
+  else window.print();
 }
 </script>
 </body>
