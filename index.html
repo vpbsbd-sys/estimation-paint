@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1117">
+<title>Material Estimator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #181c26;
+  --surface2: #1e2333;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --accent: #c8f04a;
+  --accent2: #8effd6;
+  --text: #f0f2f7;
+  --muted: #8891a8;
+  --danger: #ff6b6b;
+  --r: 14px;
+  --r-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; }
+.app { display: flex; flex-direction: column; height: 100dvh; max-width: 430px; margin: 0 auto; position: relative; }
+
+/* Header */
+.hdr { padding: 52px 20px 16px; background: var(--bg); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.hdr-row { display: flex; align-items: center; justify-content: space-between; }
+.hdr h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+.hdr h1 span { color: var(--accent); }
+.hdr p { font-size: 12px; color: var(--muted); margin-top: 3px; font-family: 'DM Mono', monospace; }
+.badge { background: var(--accent); color: #0f1117; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px; font-family: 'DM Mono', monospace; }
+
+/* Tabs */
+.tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; background: var(--bg); }
+.tab-btn { flex: 1; padding: 13px 0; font-size: 12px; font-family: 'DM Mono', monospace; letter-spacing: 0.5px; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
+.tab-btn.on { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Scroll content */
+.content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.pane { display: none; padding: 20px; }
+.pane.on { display: block; }
+
+/* Camera zone */
+.cam-wrap { position: relative; background: var(--surface); border-radius: var(--r); overflow: hidden; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+#videoEl { width: 100%; height: 100%; object-fit: cover; display: none; }
+#capturedImg { width: 100%; height: 100%; object-fit: cover; display: none; }
+.cam-idle { text-align: center; }
+.cam-idle svg { width: 48px; height: 48px; color: var(--muted); margin-bottom: 10px; }
+.cam-idle p { font-size: 13px; color: var(--muted); }
+.scan-line { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: scan 2.5s ease-in-out infinite; display: none; }
+.scan-line.on { display: block; }
+@keyframes scan { 0%{top:10%} 50%{top:85%} 100%{top:10%} }
+.corners { position: absolute; inset: 0; pointer-events: none; display: none; }
+.corners.on { display: block; }
+.corner { position: absolute; width: 22px; height: 22px; }
+.corner::before, .corner::after { content: ''; position: absolute; background: var(--accent); }
+.corner::before { width: 100%; height: 2px; }
+.corner::after { width: 2px; height: 100%; }
+.c-tl { top: 12px; left: 12px; }
+.c-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.c-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.c-br { bottom: 12px; right: 12px; transform: scale(-1); }
+
+/* Buttons */
+.btn { width: 100%; padding: 14px; border-radius: var(--r-sm); font-size: 14px; font-weight: 600; font-family: 'Syne', sans-serif; cursor: pointer; border: none; transition: all 0.15s; letter-spacing: 0.2px; }
+.btn-primary { background: var(--accent); color: #0f1117; }
+.btn-primary:active { opacity: 0.85; transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.35; }
+.btn-outline { background: var(--surface2); color: var(--text); border: 1px solid var(--border2); }
+.btn-outline:active { background: var(--surface); }
+.btn-sm { padding: 10px; font-size: 13px; }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); font-size: 12px; font-family: 'DM Mono', monospace; }
+.btn-ghost:active { background: var(--surface); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Form */
+.lbl { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.5px; margin-bottom: 6px; }
+input[type=number], select { width: 100%; padding: 12px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); font-size: 15px; font-family: 'Syne', sans-serif; outline: none; transition: border 0.15s; }
+input[type=number]:focus, select:focus { border-color: var(--accent); }
+select option { background: var(--surface2); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { padding: 7px 13px; border-radius: 99px; font-size: 12px; font-family: 'DM Mono', monospace; border: 1px solid var(--border2); color: var(--muted); cursor: pointer; transition: all 0.15s; background: var(--surface); }
+.chip.on { background: var(--accent); color: #0f1117; border-color: var(--accent); font-weight: 500; }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; }
+.card + .card { margin-top: 12px; }
+.card-title { font-size: 13px; font-family: 'DM Mono', monospace; color: var(--accent2); margin-bottom: 12px; letter-spacing: 0.3px; }
+.row-item { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.row-item:last-child { border-bottom: none; padding-bottom: 0; }
+.row-item .k { font-size: 12px; color: var(--muted); }
+.row-item .v { font-size: 14px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--text); }
+.row-item .v em { font-size: 11px; color: var(--muted); font-style: normal; margin-left: 3px; }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.stat { background: var(--surface2); border-radius: var(--r-sm); padding: 14px; border: 1px solid var(--border); }
+.stat .sl { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.5px; }
+.stat .sv { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.stat .su { font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 3px; }
+
+/* Log */
+.log { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent2); line-height: 1.8; max-height: 110px; overflow-y: auto; }
+
+/* Notice */
+.notice { background: rgba(200,240,74,0.07); border: 1px solid rgba(200,240,74,0.2); border-radius: var(--r-sm); padding: 12px 14px; font-size: 12px; color: var(--accent); line-height: 1.6; }
+.err { background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.3); border-radius: var(--r-sm); padding: 12px; font-size: 13px; color: var(--danger); display: none; }
+
+/* Divider */
+.div { height: 1px; background: var(--border); margin: 18px 0; }
+.gap { height: 12px; }
+
+/* Spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(15,17,23,0.3); border-top-color: #0f1117; border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: middle; margin-right: 8px; }
+
+/* Upload label */
+.upload-lbl { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px; border-radius: var(--r-sm); font-size: 13px; font-family: 'DM Mono', monospace; color: var(--muted); border: 1px dashed var(--border2); cursor: pointer; transition: all 0.15s; background: var(--surface); }
+.upload-lbl:active { background: var(--surface2); }
+
+/* Empty state */
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty svg { width: 48px; height: 48px; margin-bottom: 14px; opacity: 0.4; }
+.empty p { font-size: 14px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.highlight { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div>
+        <h1>Material<span>Calc</span></h1>
+        <p>paint · plaster · primer · tiles</p>
+      </div>
+      <span class="badge">AI POWERED</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" onclick="tab('camera')">📷 CAMERA</button>
+    <button class="tab-btn" onclick="tab('manual')">📐 MANUAL</button>
+    <button class="tab-btn" onclick="tab('results')" id="resTab">📋 RESULTS</button>
+  </div>
+
+  <div class="content">
+
+    <!-- CAMERA PANE -->
+    <div class="pane on" id="pane-camera">
+      <div class="notice">Point camera at the full wall or room. AI detects dimensions automatically.</div>
+      <div class="gap"></div>
+
+      <div class="cam-wrap" id="camWrap">
+        <video id="videoEl" autoplay playsinline muted></video>
+        <img id="capturedImg" alt="Captured room">
+        <div class="cam-idle" id="camIdle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <p>Tap "Start camera"</p>
+        </div>
+        <div class="scan-line" id="scanLine"></div>
+        <div class="corners" id="corners">
+          <div class="corner c-tl"></div>
+          <div class="corner c-tr"></div>
+          <div class="corner c-bl"></div>
+          <div class="corner c-br"></div>
+        </div>
+      </div>
+      <div class="gap"></div>
+
+      <div class="row2">
+        <button class="btn btn-outline btn-sm" onclick="startCam()" id="startBtn">▶ Start camera</button>
+        <button class="btn btn-outline btn-sm" onclick="capture()" id="capBtn" disabled>⊙ Capture</button>
+      </div>
+      <div class="gap"></div>
+      <label class="upload-lbl">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+        Upload photo instead
+        <input type="file" accept="image/*" style="display:none" onchange="upload(event)">
+      </label>
+
+      <div class="div"></div>
+
+      <div class="lbl">ROOM TYPE</div>
+      <div class="chips" id="rtChips">
+        <span class="chip on" onclick="pick(this,'rt','bedroom')">Bedroom</span>
+        <span class="chip" onclick="pick(this,'rt','living')">Living room</span>
+        <span class="chip" onclick="pick(this,'rt','kitchen')">Kitchen</span>
+        <span class="chip" onclick="pick(this,'rt','bathroom')">Bathroom</span>
+        <span class="chip" onclick="pick(this,'rt','office')">Office</span>
+      </div>
+      <div class="gap"></div>
+
+      <div class="lbl">MATERIALS</div>
+      <div class="chips">
+        <span class="chip on" onclick="tog(this,'paint')">🎨 Paint</span>
+        <span class="chip on" onclick="tog(this,'plaster')">🧱 Plaster</span>
+        <span class="chip on" onclick="tog(this,'primer')">💧 Primer</span>
+        <span class="chip" onclick="tog(this,'putty')">🔧 Putty</span>
+        <span class="chip" onclick="tog(this,'tile')">⬜ Tiles</span>
+      </div>
+
+      <div class="div"></div>
+      <div id="logBox" style="display:none">
+        <div class="lbl">AI ANALYSIS LOG</div>
+        <div class="log" id="logEl"></div>
+        <div class="gap"></div>
+      </div>
+      <div id="camErr" class="err"></div>
+      <button class="btn btn-primary" onclick="analyse()" id="analyseBtn" disabled>Analyse &amp; Calculate</button>
+      <div class="gap"></div>
+    </div>
+
+    <!-- MANUAL PANE -->
+    <div class="pane" id="pane-manual">
+      <div class="lbl">ROOM DIMENSIONS (metres)</div>
+      <div class="row2">
+        <div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;font-family:'DM Mono',monospace;">LENGTH</div>
+          <input type="number" id="mLen" value="4.5" min="0.5" max="50" step="0.1">
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;font-family:'DM Mono',monospace;">WIDTH</div>
+          <input type="number" id="mWid" value="3.5" min="0.5" max="50" step="0.1">
+        </div>
+      </div>
+      <div class="gap"></div>
+      <div class="row2">
+        <div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;font-family:'DM Mono',monospace;">HEIGHT</div>
+          <input type="number" id="mHei" value="2.8" min="1" max="10" step="0.1">
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;font-family:'DM Mono',monospace;">COATS OF PAINT</div>
+          <input type="number" id="mCoats" value="2" min="1" max="5">
+        </div>
+      </div>
+
+      <div class="div"></div>
+      <div class="lbl">OPENINGS</div>
+      <div class="row2">
+        <div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;font-family:'DM Mono',monospace;">WINDOWS</div>
+          <input type="number" id="mWin" value="2" min="0" max="20">
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;font-family:'DM Mono',monospace;">DOORS</div>
+          <input type="number" id="mDoor" value="1" min="0" max="10">
+        </div>
+      </div>
+
+      <div class="div"></div>
+      <div class="lbl">SURFACE CONDITION</div>
+      <div class="chips" id="condChips">
+        <span class="chip on" onclick="pick(this,'cond','new')">New wall</span>
+        <span class="chip" onclick="pick(this,'cond','good')">Good</span>
+        <span class="chip" onclick="pick(this,'cond','fair')">Fair / cracks</span>
+        <span class="chip" onclick="pick(this,'cond','poor')">Poor</span>
+      </div>
+
+      <div class="gap"></div>
+      <div class="lbl">INCLUDE CEILING?</div>
+      <div class="chips" id="ceilChips">
+        <span class="chip on" onclick="pick(this,'ceil','yes')">Yes</span>
+        <span class="chip" onclick="pick(this,'ceil','no')">No</span>
+      </div>
+
+      <div class="div"></div>
+      <div class="lbl">MATERIALS</div>
+      <div class="chips">
+        <span class="chip on" onclick="tog2(this,'paint')">🎨 Paint</span>
+        <span class="chip on" onclick="tog2(this,'plaster')">🧱 Plaster</span>
+        <span class="chip on" onclick="tog2(this,'primer')">💧 Primer</span>
+        <span class="chip" onclick="tog2(this,'putty')">🔧 Putty</span>
+        <span class="chip" onclick="tog2(this,'tile')">⬜ Tiles</span>
+      </div>
+
+      <div class="div"></div>
+      <button class="btn btn-primary" onclick="calcManual()">Calculate Quantities</button>
+      <div class="gap"></div>
+    </div>
+
+    <!-- RESULTS PANE -->
+    <div class="pane" id="pane-results">
+      <div id="noRes" class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <p>No results yet.<br>Use Camera or Manual tab.</p>
+      </div>
+      <div id="resContent" style="display:none">
+        <div class="stat-grid" id="statGrid"></div>
+        <div id="matCards"></div>
+        <div class="div"></div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.8;font-family:'DM Mono',monospace;" id="notes"></div>
+        <div class="gap"></div>
+        <button class="btn btn-ghost" onclick="shareResult()">↑ Share / Save as PDF</button>
+        <div class="gap"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const S = {
+  rt: 'bedroom', cond: 'new', ceil: 'yes',
+  mats: new Set(['paint','plaster','primer']),
+  mats2: new Set(['paint','plaster','primer']),
+  img: null, stream: null
+};
+
+function tab(t) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('pane-'+t).classList.add('on');
+  const tabs = ['camera','manual','results'];
+  document.querySelectorAll('.tab-btn')[tabs.indexOf(t)].classList.add('on');
+}
+
+function pick(el, key, val) {
+  el.closest('.chips').querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  S[key] = val;
+}
+
+function tog(el, m) { el.classList.toggle('on'); S.mats.has(m) ? S.mats.delete(m) : S.mats.add(m); }
+function tog2(el, m) { el.classList.toggle('on'); S.mats2.has(m) ? S.mats2.delete(m) : S.mats2.add(m); }
+
+async function startCam() {
+  const err = document.getElementById('camErr');
+  err.style.display = 'none';
+  try {
+    S.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width:{ideal:1920}, height:{ideal:1080} } });
+    const v = document.getElementById('videoEl');
+    v.srcObject = S.stream;
+    v.style.display = 'block';
+    document.getElementById('camIdle').style.display = 'none';
+    document.getElementById('capturedImg').style.display = 'none';
+    document.getElementById('scanLine').classList.add('on');
+    document.getElementById('corners').classList.add('on');
+    document.getElementById('capBtn').disabled = false;
+  } catch(e) {
+    err.style.display = 'block';
+    err.textContent = 'Camera blocked. Please allow camera access or use "Upload photo".';
+  }
+}
+
+function capture() {
+  const v = document.getElementById('videoEl');
+  const c = document.createElement('canvas');
+  c.width = v.videoWidth || 1280; c.height = v.videoHeight || 720;
+  c.getContext('2d').drawImage(v, 0, 0);
+  S.img = c.toDataURL('image/jpeg', 0.92);
+  if (S.stream) { S.stream.getTracks().forEach(t => t.stop()); S.stream = null; }
+  v.style.display = 'none';
+  document.getElementById('scanLine').classList.remove('on');
+  const img = document.getElementById('capturedImg');
+  img.src = S.img; img.style.display = 'block';
+  document.getElementById('analyseBtn').disabled = false;
+}
+
+function upload(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    S.img = ev.target.result;
+    document.getElementById('camIdle').style.display = 'none';
+    document.getElementById('videoEl').style.display = 'none';
+    document.getElementById('scanLine').classList.remove('on');
+    const img = document.getElementById('capturedImg');
+    img.src = S.img; img.style.display = 'block';
+    document.getElementById('corners').classList.add('on');
+    document.getElementById('analyseBtn').disabled = false;
+  };
+  r.readAsDataURL(file);
+}
+
+function addLog(msg) {
+  const box = document.getElementById('logBox');
+  const el = document.getElementById('logEl');
+  box.style.display = 'block';
+  el.innerHTML += msg + '\n';
+  el.scrollTop = el.scrollHeight;
+}
+
+async function analyse() {
+  if (!S.img) return;
+  const btn = document.getElementById('analyseBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Analysing image…';
+  document.getElementById('logEl').innerHTML = '';
+
+  addLog('> sending image to AI engine…');
+
+  const matList = [...S.mats].join(', ');
+  const prompt = `You are an expert construction quantity surveyor in India. Carefully analyse this room photo.
+
+Room type: ${S.rt}
+Materials requested: ${matList}
+
+Tasks:
+1. Estimate room dimensions in metres from visual cues (furniture scale, door height ~2.1m, standard room proportions)
+2. Count windows and doors
+3. Assess surface condition
+4. Calculate material quantities using Indian standard coverage rates:
+   - Interior emulsion paint: 11 sqm per litre per coat (2 coats standard)
+   - Wall primer: 13 sqm per litre  
+   - Cement plaster 12mm thick: 20 kg cement per sqm (1:4 mix, use 50kg bags)
+   - Wall putty 1mm: 1.0 kg per sqm
+   - Ceramic floor tiles: floor area + 10% wastage
+
+Subtract 1.5 sqm per window, 1.9 sqm per door from paintable area.
+Include ceiling area if visible/likely.
+
+Return ONLY valid compact JSON (no markdown):
+{"dims":{"l":number,"w":number,"h":number},"windows":number,"doors":number,"condition":"new|good|fair|poor","wallArea":number,"ceilingArea":number,"totalArea":number,"results":{"paint":{"litres":number,"coats":2,"tins4L":number,"pails10L":number},"primer":{"litres":number,"tins4L":number},"plaster":{"area":number,"bags50kg":number},"putty":{"area":number,"kg":number,"bags40kg":number},"tiles":{"sqm":number,"withWastage":number,"pieces2x2":number}},"confidence":"high|medium|low","note":"one sentence observation"}`;
+
+  try {
+    addLog('> detecting room geometry…');
+    const b64 = S.img.split(',')[1];
+    const mime = S.img.startsWith('data:image/png') ? 'image/png' : 'image/jpeg';
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: [
+          { type: 'image', source: { type: 'base64', media_type: mime, data: b64 } },
+          { type: 'text', text: prompt }
+        ]}]
+      })
+    });
+
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+
+    addLog('> parsing AI response…');
+    const raw = data.content.map(c => c.text||'').join('').replace(/```json|```/g,'').trim();
+    const p = JSON.parse(raw);
+
+    addLog(`> room: ${p.dims.l}m × ${p.dims.w}m × ${p.dims.h}m`);
+    addLog(`> openings: ${p.windows} window(s), ${p.doors} door(s)`);
+    addLog(`> paintable: ${p.wallArea.toFixed(1)} sqm | ceiling: ${p.ceilingArea.toFixed(1)} sqm`);
+    addLog(`> confidence: ${p.confidence.toUpperCase()}`);
+    addLog('> calculation complete ✓');
+
+    showResults(p, S.mats);
+    btn.innerHTML = '✓ Done — see Results';
+    btn.disabled = false;
+    tab('results');
+  } catch(err) {
+    addLog('> ERROR: ' + err.message);
+    btn.innerHTML = '↺ Retry Analysis';
+    btn.disabled = false;
+  }
+}
+
+function calcManual() {
+  const L = +document.getElementById('mLen').value || 4.5;
+  const W = +document.getElementById('mWid').value || 3.5;
+  const H = +document.getElementById('mHei').value || 2.8;
+  const coats = +document.getElementById('mCoats').value || 2;
+  const wins = +document.getElementById('mWin').value || 0;
+  const doors = +document.getElementById('mDoor').value || 0;
+  const inclCeil = S.ceil === 'yes';
+  const cond = S.cond;
+
+  const wallArea = +(2*(L+W)*H - wins*1.5 - doors*1.9).toFixed(2);
+  const ceilArea = inclCeil ? +(L*W).toFixed(2) : 0;
+  const total = +(wallArea + ceilArea).toFixed(2);
+
+  const pm = {new:0, good:0.2, fair:0.6, poor:1.0}[cond];
+  const plm = {new:1, good:0, fair:0.25, poor:0.7}[cond];
+
+  const r = {
+    paint: { litres: +(total*coats/11).toFixed(1), coats, tins4L: Math.ceil(total*coats/11/4), pails10L: Math.ceil(total*coats/11/10) },
+    primer: { litres: +(total/13).toFixed(1), tins4L: Math.ceil(total/13/4) },
+    plaster: { area: +(wallArea*plm).toFixed(1), bags50kg: Math.ceil(wallArea*plm*20/50) },
+    putty: { area: +(wallArea*pm).toFixed(1), kg: +(wallArea*pm).toFixed(1), bags40kg: Math.ceil(wallArea*pm/40) },
+    tiles: { sqm: +(L*W).toFixed(1), withWastage: +(L*W*1.1).toFixed(1), pieces2x2: Math.ceil(L*W*1.1/0.372) }
+  };
+
+  const p = {
+    dims:{l:L,w:W,h:H}, windows:wins, doors, condition:cond,
+    wallArea, ceilingArea:ceilArea, totalArea:total, results:r,
+    confidence:'high',
+    note:`Manual entry: ${L}×${W}×${H}m room, ${cond} condition${inclCeil?', ceiling included':''}.`
+  };
+
+  showResults(p, S.mats2);
+  tab('results');
+}
+
+function showResults(p, mats) {
+  document.getElementById('noRes').style.display = 'none';
+  document.getElementById('resContent').style.display = 'block';
+
+  document.getElementById('statGrid').innerHTML = `
+    <div class="stat"><div class="sl">WALL AREA</div><div class="sv">${p.wallArea.toFixed(1)}<span class="su">sqm</span></div></div>
+    <div class="stat"><div class="sl">CEILING AREA</div><div class="sv">${p.ceilingArea.toFixed(1)}<span class="su">sqm</span></div></div>
+    <div class="stat"><div class="sl">ROOM SIZE</div><div class="sv">${p.dims.l}<span class="su">×${p.dims.w}m</span></div></div>
+    <div class="stat"><div class="sl">HEIGHT</div><div class="sv">${p.dims.h}<span class="su">m</span></div></div>
+  `;
+
+  const r = p.results; let html = '';
+
+  if (mats.has('paint') && r.paint) html += card('🎨 PAINT — Interior Emulsion', [
+    ['Paintable area', r.paint.coats+' coats × '+p.totalArea.toFixed(1)+' sqm'],
+    ['Litres required', r.paint.litres+' L'],
+    ['4 litre tins', r.paint.tins4L+' tins'],
+    ['10 litre pails', r.paint.pails10L+' pails'],
+  ]);
+  if (mats.has('primer') && r.primer) html += card('💧 PRIMER — Wall Primer', [
+    ['Area', p.totalArea.toFixed(1)+' sqm'],
+    ['Litres required', r.primer.litres+' L'],
+    ['4 litre tins', r.primer.tins4L+' tins'],
+  ]);
+  if (mats.has('plaster') && r.plaster) html += card('🧱 PLASTER — Cement 12mm', [
+    ['Area to plaster', r.plaster.area+' sqm'],
+    ['50 kg bags (cement)', r.plaster.bags50kg+' bags'],
+    ['Sand (approx)', (r.plaster.bags50kg*0.16).toFixed(1)+' cubic ft'],
+  ]);
+  if (mats.has('putty') && r.putty) html += card('🔧 WALL PUTTY — 1mm thick', [
+    ['Area', r.putty.area+' sqm'],
+    ['Kg required', r.putty.kg+' kg'],
+    ['40 kg bags', r.putty.bags40kg+' bags'],
+  ]);
+  if (mats.has('tile') && r.tiles) html += card('⬜ FLOOR TILES — Ceramic', [
+    ['Floor area', r.tiles.sqm+' sqm'],
+    ['With 10% wastage', r.tiles.withWastage+' sqm'],
+    ['2×2 ft tiles', r.tiles.pieces2x2+' pieces'],
+  ]);
+
+  document.getElementById('matCards').innerHTML = html;
+  document.getElementById('notes').innerHTML =
+    `NOTE: ${p.note}<br>Coverage: paint 11sqm/L, primer 13sqm/L, plaster 20kg/sqm, putty 1kg/sqm.<br>Add 5–10% buffer for wastage. Verify quantities on-site.`;
+}
+
+function card(title, rows) {
+  return `<div class="card"><div class="card-title">${title}</div>`+
+    rows.map(([k,v])=>`<div class="row-item"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')+
+  `</div>`;
+}
+
+function shareResult() {
+  if (navigator.share) {
+    navigator.share({ title: 'Material Estimate', text: document.getElementById('notes').innerText, url: window.location.href });
+  } else { window.print(); }
+}
+</script>
+</body>
+</html>
